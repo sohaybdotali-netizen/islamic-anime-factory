@@ -1,0 +1,57 @@
+
+name: Render Islamic Anime — Free POC
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'story.json'
+      - 'scripts/**'
+      - 'config/**'
+      - 'requirements*.txt'
+      - '.github/workflows/render-poc.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg and Urdu fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt -r requirements-tts.txt
+
+      - name: Render Islamic Anime POC
+        run: |
+          mkdir -p output
+          python scripts/render_poc.py --story story.json --output output/islamic-anime-poc.mp4 --tts on
+          test -s output/islamic-anime-poc.mp4
+          test -s output/storyboard-contact-sheet.jpg
+
+      - name: Upload POC video and storyboard
+        uses: actions/upload-artifact@v4
+        with:
+          name: Islamic-Anime-Free-POC
+          path: |
+            output/islamic-anime-poc.mp4
+            output/storyboard-contact-sheet.jpg
+            output/video-metadata.json
+          if-no-files-found: error
+          retention-days: 14
