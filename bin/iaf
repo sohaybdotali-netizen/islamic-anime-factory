@@ -1,0 +1,51 @@
+#!/usr/bin/env ruby
+require "open3"
+require "rbconfig"
+require "fileutils"
+
+ROOT = File.expand_path("..", __dir__)
+WINDOWS = RbConfig::CONFIG["host_os"].match?(/mswin|mingw|cygwin/i)
+PYTHON = ENV.fetch("IAF_PYTHON", WINDOWS ? "python" : "python3")
+
+def command_exists?(name)
+  locator = WINDOWS ? "where" : "which"
+  system(locator, name, out: File::NULL, err: File::NULL)
+end
+
+def doctor
+  missing = []
+  { "Python 3" => PYTHON, "FFmpeg" => "ffmpeg", "FFprobe" => "ffprobe" }.each do |label, cmd|
+    if cmd == PYTHON
+      ok = system(cmd, "--version", out: File::NULL, err: File::NULL)
+    else
+      ok = command_exists?(cmd)
+    end
+    puts("#{ok ? "OK" : "MISSING"}: #{label}")
+    missing << label unless ok
+  end
+  py = system(PYTHON, "-c", "from PIL import Image; print('Pillow OK')", out: $stdout, err: $stderr)
+  missing << "Pillow" unless py
+  edge = system(PYTHON, "-c", "import edge_tts; print('Edge TTS available')", out: $stdout, err: File::NULL)
+  puts(edge ? "OK: optional Edge TTS" : "OPTIONAL: Edge TTS not installed (silent video still works)")
+  exit(missing.empty? ? 0 : 1)
+end
+
+def render
+  story = ARGV.shift || File.join(ROOT, "story.json")
+  output = ARGV.shift || File.join(ROOT, "output", "islamic-anime-poc.mp4")
+  FileUtils.mkdir_p(File.dirname(output))
+  exec(PYTHON, File.join(ROOT, "scripts", "render_poc.py"), "--story", story, "--output", output, *ARGV)
+end
+
+case ARGV.shift
+when "doctor" then doctor
+when "render" then render
+else
+  puts <<~HELP
+    Islamic Anime Factory — free-first CLI
+
+    Usage:
+      ruby bin/iaf doctor
+      ruby bin/iaf render [story.json] [output.mp4] [--no-tts]
+  HELP
+end

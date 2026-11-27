@@ -1,0 +1,3 @@
+# Optional, free-first Urdu speech via Edge Read Aloud service.
+# It requires network access and may be rate-limited; renderer falls back to silence.
+edge-tts>=7,<9

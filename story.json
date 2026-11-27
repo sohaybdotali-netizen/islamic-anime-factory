@@ -1,0 +1,35 @@
+{
+  "title": "قرآن مجید میں کتنی سورتیں ہیں؟",
+  "fps": 24,
+  "resolution": {"width": 720, "height": 1280},
+  "voice": {
+    "teacher": "ur-PK-AsadNeural",
+    "student": "ur-PK-UzmaNeural"
+  },
+  "scenes": [
+    {
+      "speaker": "teacher",
+      "text": "السلام علیکم بچو! آج کا سوال ہے، قرآن مجید میں کتنی سورتیں ہیں؟",
+      "durationInSeconds": 5.5,
+      "action": "teacher_asks"
+    },
+    {
+      "speaker": "silent",
+      "text": "ذرا سوچئے...",
+      "durationInSeconds": 3.0,
+      "action": "student_thinks"
+    },
+    {
+      "speaker": "student",
+      "text": "استاد جی! قرآن مجید میں ایک سو چودہ سورتیں ہیں۔",
+      "durationInSeconds": 5.0,
+      "action": "student_answers"
+    },
+    {
+      "speaker": "teacher",
+      "text": "ماشاءاللہ! بالکل درست جواب، بہت خوب!",
+      "durationInSeconds": 4.5,
+      "action": "teacher_praises"
+    }
+  ]
+}
