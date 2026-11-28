@@ -1,0 +1,40 @@
+{
+  "title": "قرآن مجید میں کتنی سورتیں ہیں؟",
+  "language": "ur-PK",
+  "voices": {
+    "teacher": "ur-PK-AsadNeural",
+    "student": "ur-PK-AsadNeural"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "speaker": "teacher",
+      "video": "assets/scene-01-study.mp4",
+      "text": "بچو! آج کا سوال ہے، قرآن مجید میں کل کتنی سورتیں ہیں؟",
+      "durationInSeconds": 5.97,
+      "caption": true
+    },
+    {
+      "id": "scene-02",
+      "speaker": "student",
+      "video": "assets/scene-02-student-raises-hand.mp4",
+      "text": "استاد محترم! کیا میں اس سوال کا جواب دے سکتا ہوں؟",
+      "durationInSeconds": 5.97,
+      "caption": true
+    },
+    {
+      "id": "scene-03",
+      "speaker": "teacher",
+      "video": "assets/scene-03-ustad-teaches.mp4",
+      "text": "جی بیٹا! ضرور، آپ اپنا جواب بتائیے۔",
+      "durationInSeconds": 5.97,
+      "caption": true
+    }
+  ],
+  "notes": [
+    "The scene clips are muted video assets; Urdu speech is added during rendering.",
+    "The student is shown as a boy, so the student voice is set to a male Pakistani Urdu voice.",
+    "Both roles temporarily use ur-PK-AsadNeural to avoid a female voice for the boy. A second male Urdu voice can be configured later if one is available in the selected TTS provider.",
+    "The third clip shows a different character design from the first two; this is acceptable for the first rough test but should be corrected for a polished series."
+  ]
+}
