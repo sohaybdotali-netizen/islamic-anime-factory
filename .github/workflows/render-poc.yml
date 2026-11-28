@@ -41,7 +41,7 @@ jobs:
       - name: Render Islamic Anime POC
         run: |
           mkdir -p output
-          python scripts/render_poc.py --story story.json --output output/islamic-anime-poc.mp4 --tts on
+          python scripts/render_poc.py --story story.json --output output/islamic-anime-poc.mp4
           test -s output/islamic-anime-poc.mp4
           test -s output/storyboard-contact-sheet.jpg
 
