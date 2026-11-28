@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""Render an episode from existing Flow MP4 clips + story.json + optional Urdu Edge TTS."""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+from PIL import Image, ImageDraw, ImageFont, features
+
+FPS = 24
+WIDTH, HEIGHT = 1080, 1920
+
+
+def run(cmd: list[str], *, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(cmd, check=check, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+
+
+def probe_duration(path: Path) -> float:
+    result = run([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration",
+        "-of", "default=noprint_wrappers=1:nokey=1", str(path)
+    ])
+    try:
+        value = float(result.stdout.strip())
+    except ValueError as exc:
+        raise RuntimeError(f"Could not read duration for {path}") from exc
+    if value <= 0:
+        raise RuntimeError(f"Invalid video/audio duration for {path}: {value}")
+    return value
+
+
+def find_urdu_font() -> str | None:
+    candidates = [
+        os.environ.get("IAF_URDU_FONT", ""),
+        "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Regular.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf",
+        "/usr/share/fonts/truetype/noto/NotoNaskhArabicUI-Regular.ttf",
+    ]
+    for candidate in candidates:
+        if candidate and Path(candidate).is_file():
+            return candidate
+    return None
+
+
+def load_urdu_font(size: int, font_path: str | None) -> ImageFont.ImageFont:
+    if font_path:
+        try:
+            layout = ImageFont.Layout.RAQM if features.check("raqm") else ImageFont.Layout.BASIC
+            return ImageFont.truetype(font_path, size=size, layout_engine=layout)
+        except Exception:
+            pass
+    return ImageFont.load_default()
+
+
+def text_width(font: ImageFont.ImageFont, value: str) -> float:
+    try:
+        return float(font.getlength(value, direction="rtl", language="ur"))
+    except Exception:
+        return float(font.getlength(value))
+
+
+def wrap_urdu(text: str, font: ImageFont.ImageFont, max_width: int) -> list[str]:
+    words = text.split()
+    lines: list[str] = []
+    line = ""
+    for word in words:
+        candidate = word if not line else f"{line} {word}"
+        if line and text_width(font, candidate) > max_width:
+            lines.append(line)
+            line = word
+        else:
+            line = candidate
+    if line:
+        lines.append(line)
+    return lines or [""]
+
+
+def draw_urdu(draw: ImageDraw.ImageDraw, xy: tuple[int, int], text: str,
+              font: ImageFont.ImageFont, fill: str, anchor: str = "mm") -> None:
+    kwargs = {"font": font, "fill": fill, "anchor": anchor}
+    if features.check("raqm"):
+        draw.text(xy, text, direction="rtl", language="ur", **kwargs)
+    else:
+        draw.text(xy, text, **kwargs)
+
+
+def make_caption_png(scene: dict[str, Any], path: Path, font_path: str | None) -> None:
+    image = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image, "RGBA")
+    speaker = str(scene.get("speaker", "teacher"))
+    label = {"teacher": "استاد", "student": "طالب علم", "silent": "سوچنے کا وقت"}.get(speaker, "استاد")
+    text = str(scene.get("text", "")).strip()
+
+    # A clean, safe-area caption card near the bottom; it does not cover faces.
+    draw.rounded_rectangle((54, 1485, 1026, 1855), radius=42,
+                           fill=(5, 25, 22, 225), outline=(224, 190, 118, 255), width=5)
+    label_font = load_urdu_font(46, font_path)
+    caption_font = load_urdu_font(58, font_path)
+    draw.rounded_rectangle((390, 1440, 690, 1518), radius=30,
+                           fill=(224, 190, 118, 255), outline=(255, 238, 190, 255), width=3)
+    draw_urdu(draw, (540, 1478), label, label_font, "#173d32")
+
+    lines = wrap_urdu(text, caption_font, 850)
+    if len(lines) > 3:
+        caption_font = load_urdu_font(49, font_path)
+        lines = wrap_urdu(text, caption_font, 850)
+    if len(lines) > 4:
+        caption_font = load_urdu_font(43, font_path)
+        lines = wrap_urdu(text, caption_font, 850)
+    line_height = 76 if getattr(caption_font, "size", 58) >= 58 else 65
+    start_y = 1670 - ((len(lines) - 1) * line_height // 2)
+    for index, line in enumerate(lines[:4]):
+        draw_urdu(draw, (540, start_y + index * line_height), line, caption_font, "#fff8e8")
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path)
+
+
+async def create_tts(text: str, voice: str, output: Path) -> bool:
+    try:
+        import edge_tts  # type: ignore
+    except Exception as exc:
+        print(f"[episode] edge-tts unavailable: {exc}")
+        return False
+    try:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        await asyncio.wait_for(edge_tts.Communicate(text, voice).save(str(output)), timeout=60)
+        return output.is_file() and output.stat().st_size > 1000
+    except Exception as exc:
+        print(f"[episode] TTS failed for {output.name}: {exc}")
+        return False
+
+
+def render_scene(scene: dict[str, Any], source_video: Path, caption_png: Path,
+                 voice_mp3: Path | None, target_duration: float, output: Path) -> None:
+    source_duration = probe_duration(source_video)
+    extension = max(0.0, target_duration - source_duration)
+    video_filter = (
+        f"scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+        f"crop={WIDTH}:{HEIGHT},setsar=1,fps={FPS},"
+        f"tpad=stop_mode=clone:stop_duration={extension:.3f},format=yuv420p"
+    )
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", str(source_video),
+           "-loop", "1", "-framerate", str(FPS), "-i", str(caption_png)]
+    if voice_mp3 is not None:
+        cmd += ["-i", str(voice_mp3)]
+        audio_input = "2:a:0"
+    else:
+        cmd += ["-f", "lavfi", "-t", f"{target_duration:.3f}", "-i", "anullsrc=r=24000:cl=mono"]
+        audio_input = "2:a:0"
+    cmd += [
+        "-filter_complex",
+        f"[0:v]{video_filter}[base];[1:v]format=rgba[cap];[base][cap]overlay=0:0:eof_action=repeat:shortest=0[v]",
+        "-map", "[v]", "-map", audio_input,
+        "-af", "apad", "-t", f"{target_duration:.3f}",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+        "-r", str(FPS), "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "128k", "-ar", "24000", "-ac", "1",
+        "-movflags", "+faststart", str(output)
+    ]
+    run(cmd)
+
+
+def render_episode(story_path: Path, output_path: Path, enable_tts: bool = True) -> dict[str, Any]:
+    story = json.loads(story_path.read_text(encoding="utf-8"))
+    scenes = story.get("scenes")
+    if not isinstance(scenes, list) or not scenes:
+        raise ValueError("story.json must contain a non-empty scenes array")
+
+    episode_dir = story_path.resolve().parent
+    work_dir = output_path.parent / "episode-work"
+    if work_dir.exists():
+        shutil.rmtree(work_dir)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    font_path = find_urdu_font()
+    if not font_path:
+        print("[episode] WARNING: Noto Arabic/Urdu font not found; captions may not shape correctly")
+
+    voices = story.get("voices", {})
+    segment_files: list[Path] = []
+    scene_results: list[dict[str, Any]] = []
+    elapsed = 0.0
+
+    for index, scene in enumerate(scenes, start=1):
+        relative_video = scene.get("video")
+        if not relative_video:
+            raise ValueError(f"Scene {index} has no 'video' path")
+        source_video = (episode_dir / str(relative_video)).resolve()
+        if not source_video.is_file():
+            raise FileNotFoundError(f"Scene {index} video not found: {source_video}")
+
+        planned_duration = float(scene.get("durationInSeconds", 0) or 0)
+        if planned_duration <= 0:
+            planned_duration = probe_duration(source_video)
+        voice_path: Path | None = None
+        voice_status = "disabled"
+        speaker = str(scene.get("speaker", "teacher"))
+        spoken_text = str(scene.get("ttsText") or scene.get("text") or "").strip()
+        voice_name = str(scene.get("voice") or voices.get(speaker) or voices.get("teacher") or "ur-PK-AsadNeural")
+
+        if enable_tts and speaker != "silent" and spoken_text:
+            candidate = work_dir / "audio" / f"scene-{index:02d}.mp3"
+            if asyncio.run(create_tts(spoken_text, voice_name, candidate)):
+                voice_path = candidate
+                voice_status = "generated"
+            else:
+                voice_status = "unavailable-silent-fallback"
+
+        source_duration = probe_duration(source_video)
+        tts_duration = probe_duration(voice_path) if voice_path else 0.0
+        target_duration = max(planned_duration, source_duration, tts_duration + (0.25 if tts_duration else 0.0))
+        target_duration = math.ceil(target_duration * FPS) / FPS
+
+        caption_path = work_dir / "captions" / f"scene-{index:02d}.png"
+        if scene.get("caption", True):
+            make_caption_png(scene, caption_path, font_path)
+        else:
+            Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0)).save(caption_path)
+
+        segment = work_dir / f"segment-{index:02d}.mp4"
+        render_scene(scene, source_video, caption_path, voice_path, target_duration, segment)
+        segment_files.append(segment)
+        scene_results.append({
+            "id": scene.get("id", f"scene-{index:02d}"),
+            "video": str(relative_video),
+            "speaker": speaker,
+            "voice": voice_name if voice_status == "generated" else None,
+            "voice_status": voice_status,
+            "duration_seconds": round(target_duration, 3),
+            "caption": bool(scene.get("caption", True)),
+        })
+        elapsed += target_duration
+        print(f"[episode] Rendered scene {index}/{len(scenes)}: {target_duration:.2f}s ({voice_status})")
+
+    concat_list = work_dir / "concat.txt"
+    concat_list.write_text("\n".join(f"file '{p.resolve().as_posix()}'" for p in segment_files), encoding="utf-8")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(concat_list),
+         "-c", "copy", "-movflags", "+faststart", str(output_path)])
+
+    metadata = {
+        "title": story.get("title", "Islamic Anime Episode"),
+        "source_story": str(story_path),
+        "output": str(output_path),
+        "resolution": f"{WIDTH}x{HEIGHT}",
+        "fps": FPS,
+        "duration_seconds": round(probe_duration(output_path), 3),
+        "scenes": scene_results,
+        "tts_note": "Edge TTS is a free-first online service, not an offline guarantee. Check voice_status for each scene.",
+    }
+    metadata_path = output_path.with_suffix(".metadata.json")
+    metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    # Scene contact sheet from the rendered segments.
+    thumbs: list[Image.Image] = []
+    for index, segment in enumerate(segment_files, start=1):
+        thumb_path = work_dir / f"thumb-{index:02d}.jpg"
+        run(["ffmpeg", "-y", "-v", "error", "-ss", "1", "-i", str(segment), "-frames:v", "1", str(thumb_path)], check=False)
+        if thumb_path.exists():
+            with Image.open(thumb_path) as im:
+                thumbs.append(im.convert("RGB").resize((270, 480), Image.Resampling.LANCZOS))
+    if thumbs:
+        sheet = Image.new("RGB", (270 * len(thumbs), 480), (10, 25, 22))
+        for i, thumb in enumerate(thumbs):
+            sheet.paste(thumb, (270 * i, 0))
+        sheet.save(output_path.with_name("storyboard-contact-sheet.jpg"), quality=90)
+
+    print(f"[episode] SUCCESS: {output_path}")
+    print(f"[episode] Duration: {metadata['duration_seconds']:.2f}s")
+    print(f"[episode] Metadata: {metadata_path}")
+    return metadata
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Render a Flow-clip episode with Urdu voiceover and captions")
+    parser.add_argument("--story", default="episodes/episode-001/story.json", help="Path to episode story.json")
+    parser.add_argument("--output", default="output/episode-001/islamic-anime-episode-001.mp4", help="Final MP4 output path")
+    parser.add_argument("--no-tts", action="store_true", help="Render captions and Flow clips without voiceover")
+    args = parser.parse_args()
+    try:
+        render_episode(Path(args.story), Path(args.output), enable_tts=not args.no_tts)
+        return 0
+    except Exception as exc:
+        print(f"[episode] ERROR: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
