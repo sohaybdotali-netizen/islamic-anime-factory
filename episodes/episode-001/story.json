@@ -10,8 +10,8 @@
       "id": "scene-01",
       "speaker": "teacher",
       "video": "assets/scene-01-study.mp4",
-      "text": "بچو! آج کا سوال ہے، قرآن مجید میں کل کتنی سورتیں ہیں؟",
-      "ttsText": "بچو! آج کا سوال ہے۔ قرآن مجید میں کتنی سورتیں ہیں؟",
+      "text": "بچّوں! آج کا سوال ہے، قرآن مجید میں کل کتنی سورتیں ہیں؟",
+      "ttsText": "بَچّوں! آج کا سُوال ہے۔ قُرآنِ مَجید میں کِتنی سُورتیں ہیں؟",
       "durationInSeconds": 5.97,
       "caption": true
     },
@@ -38,6 +38,6 @@
     "The student is shown as a boy, so the student voice is set to a male Pakistani Urdu voice.",
     "Both roles temporarily use ur-PK-AsadNeural to avoid a female voice for the boy. A second male Urdu voice can be configured later if one is available in the selected TTS provider.",
     "The third clip shows a different character design from the first two; this is acceptable for the first rough test but should be corrected for a polished series.",
-    "Pronunciation adjustment: spoken TTS text avoids the ambiguous word 'کل' and replaces 'بتائیے' with the simpler spoken phrase 'بتا دیں'. Visible captions remain unchanged."
+    "For the teacher's opening address, use بچّوں (bachchon), not بچو (bachcho). The TTS line includes diacritics to guide pronunciation."
   ]
 }
