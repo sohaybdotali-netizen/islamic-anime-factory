@@ -1,4 +1,4 @@
-name: Render Episode 001 — Flow Clips + Urdu
+name: Render Episode 001 — Flow Clips + ElevenLabs Urdu
 
 on:
   workflow_dispatch:
@@ -33,9 +33,11 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt -r requirements-tts.txt
+          python -m pip install -r requirements.txt
 
-      - name: Render Episode 001 from Flow clips
+      - name: Render Episode 001 with ElevenLabs Eleven v4
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: |
           python scripts/render_episode.py \
             --story episodes/episode-001/story.json \
@@ -46,7 +48,7 @@ jobs:
       - name: Upload finished episode
         uses: actions/upload-artifact@v4
         with:
-          name: Islamic-Anime-Episode-001
+          name: Islamic-Anime-Episode-001-ElevenLabs
           path: |
             output/episode-001/islamic-anime-episode-001.mp4
             output/episode-001/islamic-anime-episode-001.metadata.json
