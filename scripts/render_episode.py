@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Render an episode from existing Flow MP4 clips + story.json + optional Urdu Edge TTS."""
+"""Render Flow MP4 scenes with Urdu captions and ElevenLabs Eleven v4 dialogue audio."""
 from __future__ import annotations
 
 import argparse
-import asyncio
 import json
 import math
 import os
 import shutil
 import subprocess
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFont, features
 
 FPS = 24
 WIDTH, HEIGHT = 1080, 1920
+ELEVENLABS_DIALOGUE_URL = "https://api.elevenlabs.io/v1/text-to-dialogue?output_format=mp3_44100_128"
 
 
 def run(cmd: list[str], *, check: bool = True) -> subprocess.CompletedProcess:
@@ -33,7 +35,7 @@ def probe_duration(path: Path) -> float:
     except ValueError as exc:
         raise RuntimeError(f"Could not read duration for {path}") from exc
     if value <= 0:
-        raise RuntimeError(f"Invalid video/audio duration for {path}: {value}")
+        raise RuntimeError(f"Invalid media duration for {path}: {value}")
     return value
 
 
@@ -44,10 +46,7 @@ def find_urdu_font() -> str | None:
         "/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf",
         "/usr/share/fonts/truetype/noto/NotoNaskhArabicUI-Regular.ttf",
     ]
-    for candidate in candidates:
-        if candidate and Path(candidate).is_file():
-            return candidate
-    return None
+    return next((candidate for candidate in candidates if candidate and Path(candidate).is_file()), None)
 
 
 def load_urdu_font(size: int, font_path: str | None) -> ImageFont.ImageFont:
@@ -97,9 +96,8 @@ def make_caption_png(scene: dict[str, Any], path: Path, font_path: str | None) -
     draw = ImageDraw.Draw(image, "RGBA")
     speaker = str(scene.get("speaker", "teacher"))
     label = {"teacher": "استاد", "student": "طالب علم", "silent": "سوچنے کا وقت"}.get(speaker, "استاد")
-    text = str(scene.get("text", "")).strip()
+    caption_text = str(scene.get("text", "")).strip()
 
-    # A clean, safe-area caption card near the bottom; it does not cover faces.
     draw.rounded_rectangle((54, 1485, 1026, 1855), radius=42,
                            fill=(5, 25, 22, 225), outline=(224, 190, 118, 255), width=5)
     label_font = load_urdu_font(46, font_path)
@@ -108,13 +106,13 @@ def make_caption_png(scene: dict[str, Any], path: Path, font_path: str | None) -
                            fill=(224, 190, 118, 255), outline=(255, 238, 190, 255), width=3)
     draw_urdu(draw, (540, 1478), label, label_font, "#173d32")
 
-    lines = wrap_urdu(text, caption_font, 850)
+    lines = wrap_urdu(caption_text, caption_font, 850)
     if len(lines) > 3:
         caption_font = load_urdu_font(49, font_path)
-        lines = wrap_urdu(text, caption_font, 850)
+        lines = wrap_urdu(caption_text, caption_font, 850)
     if len(lines) > 4:
         caption_font = load_urdu_font(43, font_path)
-        lines = wrap_urdu(text, caption_font, 850)
+        lines = wrap_urdu(caption_text, caption_font, 850)
     line_height = 76 if getattr(caption_font, "size", 58) >= 58 else 65
     start_y = 1670 - ((len(lines) - 1) * line_height // 2)
     for index, line in enumerate(lines[:4]):
@@ -124,19 +122,49 @@ def make_caption_png(scene: dict[str, Any], path: Path, font_path: str | None) -
     image.save(path)
 
 
-async def create_tts(text: str, voice: str, output: Path) -> bool:
+def create_elevenlabs_tts(text: str, voice_id: str, output: Path) -> None:
+    """Create one Urdu utterance through Eleven v4 Text-to-Dialogue API."""
+    api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("ELEVENLABS_API_KEY is missing. Add it under GitHub Settings > Secrets and variables > Actions.")
+    if not voice_id:
+        raise RuntimeError("A voice ID is missing for this speaker in story.json.")
+    if len(text) > 2000:
+        raise RuntimeError("This scene exceeds the 2,000-character Text-to-Dialogue request guidance. Split the scene into shorter parts.")
+
+    payload = {
+        "inputs": [{"text": text, "voice_id": voice_id}],
+        "model_id": "eleven_v4",
+        "language_code": "ur",
+        "apply_text_normalization": "auto",
+    }
+    request = urllib.request.Request(
+        ELEVENLABS_DIALOGUE_URL,
+        data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+        headers={
+            "xi-api-key": api_key,
+            "Content-Type": "application/json",
+            "Accept": "audio/mpeg",
+        },
+        method="POST",
+    )
+    output.parent.mkdir(parents=True, exist_ok=True)
     try:
-        import edge_tts  # type: ignore
-    except Exception as exc:
-        print(f"[episode] edge-tts unavailable: {exc}")
-        return False
-    try:
-        output.parent.mkdir(parents=True, exist_ok=True)
-        await asyncio.wait_for(edge_tts.Communicate(text, voice).save(str(output)), timeout=60)
-        return output.is_file() and output.stat().st_size > 1000
-    except Exception as exc:
-        print(f"[episode] TTS failed for {output.name}: {exc}")
-        return False
+        with urllib.request.urlopen(request, timeout=180) as response:
+            audio_bytes = response.read()
+            content_type = response.headers.get("Content-Type", "")
+    except urllib.error.HTTPError as exc:
+        detail = exc.read().decode("utf-8", errors="replace")[:1200]
+        # Do not print request headers or the API key.
+        raise RuntimeError(f"ElevenLabs API returned HTTP {exc.code}: {detail}") from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"Could not reach ElevenLabs API: {exc.reason}") from exc
+
+    if not audio_bytes or len(audio_bytes) < 1000:
+        raise RuntimeError(f"ElevenLabs returned an empty or unusually small audio response (Content-Type: {content_type}).")
+    if "json" in content_type.lower():
+        raise RuntimeError("ElevenLabs returned JSON instead of audio. Check the API response and voice permissions.")
+    output.write_bytes(audio_bytes)
 
 
 def render_scene(scene: dict[str, Any], source_video: Path, caption_png: Path,
@@ -186,9 +214,12 @@ def render_episode(story_path: Path, output_path: Path, enable_tts: bool = True)
         print("[episode] WARNING: Noto Arabic/Urdu font not found; captions may not shape correctly")
 
     voices = story.get("voices", {})
+    model_id = str(story.get("tts", {}).get("model_id", "eleven_v4"))
+    if model_id != "eleven_v4":
+        raise ValueError("This renderer is configured for Eleven v4; story.json tts.model_id must be 'eleven_v4'.")
+
     segment_files: list[Path] = []
     scene_results: list[dict[str, Any]] = []
-    elapsed = 0.0
 
     for index, scene in enumerate(scenes, start=1):
         relative_video = scene.get("video")
@@ -201,19 +232,21 @@ def render_episode(story_path: Path, output_path: Path, enable_tts: bool = True)
         planned_duration = float(scene.get("durationInSeconds", 0) or 0)
         if planned_duration <= 0:
             planned_duration = probe_duration(source_video)
-        voice_path: Path | None = None
-        voice_status = "disabled"
+
         speaker = str(scene.get("speaker", "teacher"))
         spoken_text = str(scene.get("ttsText") or scene.get("text") or "").strip()
-        voice_name = str(scene.get("voice") or voices.get(speaker) or voices.get("teacher") or "ur-PK-AsadNeural")
+        voice_id = str(scene.get("voice_id") or voices.get(speaker) or "").strip()
+        voice_path: Path | None = None
+        voice_status = "disabled"
 
         if enable_tts and speaker != "silent" and spoken_text:
+            if not voice_id:
+                raise ValueError(f"No ElevenLabs voice ID configured for speaker '{speaker}'.")
             candidate = work_dir / "audio" / f"scene-{index:02d}.mp3"
-            if asyncio.run(create_tts(spoken_text, voice_name, candidate)):
-                voice_path = candidate
-                voice_status = "generated"
-            else:
-                voice_status = "unavailable-silent-fallback"
+            print(f"[episode] Generating Eleven v4 audio for scene {index} ({speaker})")
+            create_elevenlabs_tts(spoken_text, voice_id, candidate)
+            voice_path = candidate
+            voice_status = "generated"
 
         source_duration = probe_duration(source_video)
         tts_duration = probe_duration(voice_path) if voice_path else 0.0
@@ -233,17 +266,16 @@ def render_episode(story_path: Path, output_path: Path, enable_tts: bool = True)
             "id": scene.get("id", f"scene-{index:02d}"),
             "video": str(relative_video),
             "speaker": speaker,
-            "voice": voice_name if voice_status == "generated" else None,
+            "voice_id": voice_id if voice_status == "generated" else None,
+            "tts_model": model_id if voice_status == "generated" else None,
             "voice_status": voice_status,
             "duration_seconds": round(target_duration, 3),
             "caption": bool(scene.get("caption", True)),
         })
-        elapsed += target_duration
         print(f"[episode] Rendered scene {index}/{len(scenes)}: {target_duration:.2f}s ({voice_status})")
 
     concat_list = work_dir / "concat.txt"
     concat_list.write_text("\n".join(f"file '{p.resolve().as_posix()}'" for p in segment_files), encoding="utf-8")
-    output_path.parent.mkdir(parents=True, exist_ok=True)
     run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(concat_list),
          "-c", "copy", "-movflags", "+faststart", str(output_path)])
 
@@ -255,12 +287,13 @@ def render_episode(story_path: Path, output_path: Path, enable_tts: bool = True)
         "fps": FPS,
         "duration_seconds": round(probe_duration(output_path), 3),
         "scenes": scene_results,
-        "tts_note": "Edge TTS is a free-first online service, not an offline guarantee. Check voice_status for each scene.",
+        "tts_provider": "ElevenLabs Text-to-Dialogue API",
+        "tts_model": model_id,
+        "language_code": "ur",
     }
     metadata_path = output_path.with_suffix(".metadata.json")
     metadata_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # Scene contact sheet from the rendered segments.
     thumbs: list[Image.Image] = []
     for index, segment in enumerate(segment_files, start=1):
         thumb_path = work_dir / f"thumb-{index:02d}.jpg"
@@ -276,12 +309,13 @@ def render_episode(story_path: Path, output_path: Path, enable_tts: bool = True)
 
     print(f"[episode] SUCCESS: {output_path}")
     print(f"[episode] Duration: {metadata['duration_seconds']:.2f}s")
+    print(f"[episode] TTS provider/model: ElevenLabs / {model_id}")
     print(f"[episode] Metadata: {metadata_path}")
     return metadata
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Render a Flow-clip episode with Urdu voiceover and captions")
+    parser = argparse.ArgumentParser(description="Render Flow scenes with ElevenLabs Eleven v4 Urdu dialogue")
     parser.add_argument("--story", default="episodes/episode-001/story.json", help="Path to episode story.json")
     parser.add_argument("--output", default="output/episode-001/islamic-anime-episode-001.mp4", help="Final MP4 output path")
     parser.add_argument("--no-tts", action="store_true", help="Render captions and Flow clips without voiceover")
