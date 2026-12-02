@@ -1,0 +1,30 @@
+NOORANI CLASS — EPISODE 002 CONTINUITY LOCK
+
+ATTACH THESE THREE APPROVED IMAGE REFERENCES TO EVERY SCENE GENERATION:
+1. references/ustad-character-reference.jpg
+2. references/student-character-reference.jpg
+3. references/classroom-style-reference.jpg
+
+USTAD IDENTITY — DO NOT CHANGE:
+Older South Asian Muslim teacher; large white wrapped turban; round thin metal glasses; thick white eyebrows; full neat white beard and moustache; deep emerald-green robe with ornate gold embroidery over an ivory kurta. Gentle, kind expression and calm teacher gestures.
+
+STUDENT IDENTITY — DO NOT CHANGE:
+Young South Asian Muslim boy; short dark brown hair; large warm brown eyes; embroidered cream prayer cap; ivory kurta; deep green waistcoat with small brown buttons; brown cross-body school satchel. Curious, respectful expression.
+
+CLASSROOM — DO NOT CHANGE:
+Warm traditional madrasa study room; soft daylight from arched windows; wooden bookshelves; carved wooden rehal with an open Quran; warm beige/brown interior and patterned carpet.
+
+GLOBAL VISUAL SETTINGS:
+Polished cinematic 3D children's educational animation; 9:16 vertical; 1080x1920 composition; 24 FPS target; same character scale, age, face, costume, colors and proportions across all four clips. Use natural, restrained gestures and gentle camera motion. Keep both character faces and important gestures inside the central safe area.
+
+AUDIO / TEXT:
+Silent footage only. Do not generate dialogue, voiceover, music or sound effects. Do not add any captions, subtitles, logos, numbers or readable Arabic text. The existing GitHub renderer adds Urdu dialogue, captions and the soft balanced ambient bed.
+
+NEVER:
+- Redesign, replace or reinterpret either character.
+- Change the student's cap, waistcoat, kurta or satchel.
+- Change the Ustad's turban, glasses, beard or embroidered robe.
+- Add extra characters unless explicitly requested.
+- Create garbled Quranic Arabic or fake calligraphy.
+- Depict Allah, prophets or Sahaba.
+- Switch to a different animation style or unrelated classroom.

@@ -1,0 +1,11 @@
+SCENE 01 — USTAD ASKS THE QUESTION
+
+Attach the three approved references listed in 00-CONTINUITY-LOCK.txt. Match them exactly; do not redesign either character.
+
+Create a silent vertical 9:16 polished 3D children's educational animation, approximately 6 seconds. In the same warm traditional madrasa classroom, show the approved Ustad seated beside the carved wooden rehal and open Quran. The approved student sits beside him, listening attentively. Ustad turns gently toward the student, raises one hand in a small welcoming teacher gesture, and asks the question with a kind, expressive face. Keep a medium two-shot, then a very gentle push-in. Keep the same clothes, faces, proportions, classroom and lighting as the references.
+
+The clip must be silent. No speech, lip-synced words, music, sound effects, captions, subtitles, logos, numbers or readable Arabic. The final audio and Urdu captions are added in post-production.
+
+Export as: scene-01-ustad-asks-question.mp4
+
+Dialogue added later by renderer: بچّوں! آج کا سوال ہے، سورۃ الفاتحہ میں کتنی آیات ہیں؟

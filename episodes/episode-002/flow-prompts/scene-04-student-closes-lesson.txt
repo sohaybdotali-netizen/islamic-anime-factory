@@ -1,0 +1,11 @@
+SCENE 04 — STUDENT CLOSES THE LESSON
+
+Attach the three approved references listed in 00-CONTINUITY-LOCK.txt. Match the student exactly: same young face, short dark hair, embroidered cream cap, ivory kurta, deep green waistcoat and brown cross-body satchel. Do not redesign him.
+
+Create a silent vertical 9:16 polished 3D children's educational animation, approximately 6 seconds. In the same madrasa classroom, show the student smiling warmly and giving a small respectful nod toward Ustad. The Ustad remains beside him with a gentle approving expression. The open Quran on its wooden rehal remains visible in the foreground. End on a calm, positive two-shot with both characters inside the central safe area.
+
+The clip must be silent. No speech, lip-synced words, music, sound effects, captions, subtitles, logos or readable Arabic. The final audio and Urdu captions are added in post-production.
+
+Export as: scene-04-student-closes-lesson.mp4
+
+Dialogue added later by renderer: الحمدللہ! آج میں نے ایک نیا سبق سیکھا۔

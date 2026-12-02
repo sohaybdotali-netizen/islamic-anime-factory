@@ -1,0 +1,11 @@
+SCENE 02 — STUDENT ANSWERS
+
+Attach the three approved references listed in 00-CONTINUITY-LOCK.txt. Match the student exactly, especially his embroidered cream cap, ivory kurta, dark green waistcoat, brown buttons and cross-body satchel. Keep the Ustad's visual identity exact if he appears in frame.
+
+Create a silent vertical 9:16 polished 3D children's educational animation, approximately 6 seconds. In the same madrasa classroom, show the approved student seated beside the Ustad. The student looks up at his teacher, gives a small confident nod and answers with a friendly smile. Keep the open Quran and rehal visible near the lower foreground without making the page text legible. Use a stable medium close-up with a slight natural camera drift. No exaggerated gestures.
+
+The clip must be silent. No speech, lip-synced words, music, sound effects, captions, subtitles, logos, numbers or readable Arabic. The final audio and Urdu captions are added in post-production.
+
+Export as: scene-02-student-answers.mp4
+
+Dialogue added later by renderer: استاد محترم! سورۃ الفاتحہ میں سات آیات ہیں۔

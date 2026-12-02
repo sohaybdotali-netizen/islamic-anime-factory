@@ -1,0 +1,66 @@
+{
+  "title": "سورۃ الفاتحہ میں کتنی آیات ہیں؟",
+  "language": "ur-PK",
+  "tts": {
+    "provider": "elevenlabs",
+    "model_id": "eleven_v4",
+    "language_code": "ur"
+  },
+  "voices": {
+    "teacher": "L1f58R08RFtEqY28c3BT",
+    "student": "3T5Zbv3ekfwIvj6wyRNC"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "speaker": "teacher",
+      "video": "assets/scene-01-ustad-asks-question.mp4",
+      "text": "بچّوں! آج کا سوال ہے، سورۃ الفاتحہ میں کتنی آیات ہیں؟",
+      "ttsText": "بَچّوں! آج کا سُوال ہے۔ سُورَۃُ الْفَاتِحَہ میں کِتنی آیات ہیں؟",
+      "durationInSeconds": 5.97,
+      "caption": true
+    },
+    {
+      "id": "scene-02",
+      "speaker": "student",
+      "video": "assets/scene-02-student-answers.mp4",
+      "text": "استاد محترم! سورۃ الفاتحہ میں سات آیات ہیں۔",
+      "ttsText": "اُستادِ مُحتَرَم! سُورَۃُ الْفَاتِحَہ میں سات آیات ہیں۔",
+      "durationInSeconds": 5.97,
+      "caption": true
+    },
+    {
+      "id": "scene-03",
+      "speaker": "teacher",
+      "video": "assets/scene-03-ustad-confirms-answer.mp4",
+      "text": "ماشاءاللہ! بالکل درست۔ یہ قرآن مجید کی پہلی سورت ہے۔",
+      "ttsText": "مَاشاءَ اللہ! بالکُل دُرُست۔ یہ قُرآنِ مَجید کی پہلی سُورَت ہے۔",
+      "durationInSeconds": 5.97,
+      "caption": true
+    },
+    {
+      "id": "scene-04",
+      "speaker": "student",
+      "video": "assets/scene-04-student-closes-lesson.mp4",
+      "text": "الحمدللہ! آج میں نے ایک نیا سبق سیکھا۔",
+      "ttsText": "اَلحَمدُ لِلّٰہ! آج مَیں نے ایک نیا سَبَق سیکھا۔",
+      "durationInSeconds": 5.97,
+      "caption": true
+    }
+  ],
+  "notes": [
+    "Episode 002 for Noorani Class Urdu children's education series.",
+    "The factual answer is seven verses; Surah Al-Fatihah is the first chapter of the Quran.",
+    "Teacher character, student character and visual style must match the approved Episode 001 reference images.",
+    "Generate silent Flow clips only; dialogue, Urdu captions and music are added by the existing renderer.",
+    "Use the established teacher voice and Ahmad student voice from Episode 001.",
+    "Keep the existing soft original ambient bed and speech normalization settings in render_episode.py.",
+    "Do not modify the repository root story.json; this episode has its own story.json."
+  ],
+  "sources": [
+    {
+      "claim": "Surah Al-Fatihah is chapter 1 and consists of 7 verses.",
+      "reference": "https://quran.com/al-fatihah"
+    }
+  ]
+}
