@@ -49,3 +49,11 @@ jobs:
             output/episode-002/storyboard-contact-sheet.jpg
           if-no-files-found: error
           retention-days: 14
+
+      - name: Upload audio for MuseTalk lip-sync
+        uses: actions/upload-artifact@v4
+        with:
+          name: Episode-002-LipSync-Audio
+          path: output/episode-002/episode-work/audio/scene-*.mp3
+          if-no-files-found: error
+          retention-days: 7
