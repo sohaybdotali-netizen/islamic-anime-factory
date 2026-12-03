@@ -1,0 +1,71 @@
+{
+  "title": "سورۃ البقرہ میں کتنی آیات ہیں؟",
+  "language": "ur-PK",
+  "tts": {
+    "provider": "elevenlabs",
+    "model_id": "eleven_v4",
+    "language_code": "ur"
+  },
+  "voices": {
+    "teacher": "L1f58R08RFtEqY28c3BT",
+    "student": "3T5Zbv3ekfwIvj6wyRNC"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "speaker": "teacher",
+      "video": "assets/scene-01-ustad-asks-question.mp4",
+      "text": "کیا آپ سورۃ البقرہ کا نام جانتے ہیں؟",
+      "ttsText": "کیا آپ سورۃ البقرہ کا نام جانتے ہیں؟",
+      "durationInSeconds": 7.0,
+      "voice_start_seconds": 0.5,
+      "caption": true
+    },
+    {
+      "id": "scene-02",
+      "speaker": "student",
+      "video": "assets/scene-02-student-answers.mp4",
+      "text": "جی استاد محترم، یہ قرآن کی ایک سورت ہے۔",
+      "ttsText": "جی استاد محترم، یہ قرآن کی ایک سورت ہے۔",
+      "durationInSeconds": 7.0,
+      "voice_start_seconds": 0.7,
+      "caption": true
+    },
+    {
+      "id": "scene-03",
+      "speaker": "teacher",
+      "video": "assets/scene-03-ustad-reveals-286.mp4",
+      "text": "اس میں دو سو چھیاسی آیات ہیں۔",
+      "ttsText": "اس میں دو سو چھیاسی آیات ہیں۔",
+      "durationInSeconds": 6.0,
+      "voice_start_seconds": 0.4,
+      "caption": true
+    },
+    {
+      "id": "scene-04",
+      "speaker": "student",
+      "video": "assets/scene-04-student-final-response.mp4",
+      "text": "سبحان اللہ! میں مزید سیکھنا چاہتا ہوں۔",
+      "ttsText": "سبحان اللہ! میں مزید سیکھنا چاہتا ہوں۔",
+      "durationInSeconds": 7.0,
+      "voice_start_seconds": 1.35,
+      "caption": true
+    }
+  ],
+  "notes": [
+    "Episode 003 uses the four approved Google Flow clips stored in this episode folder.",
+    "Teacher voice: Naqi. Student voice: Ahmad. Do not substitute voices.",
+    "Voice start offsets are estimated from visual inspection of the approved animations; inspect the final rendered audio against mouth movement.",
+    "The episode-specific timing patch delays each ElevenLabs voiceover so it begins with the observed speaking animation.",
+    "Keep Urdu captions, the established soft original ambient bed and speech loudness target (-19 LUFS, -2 dBTP).",
+    "Do not modify root story.json, Episode 001 or Episode 002.",
+    "Quranic fact: Surah Al-Baqarah contains 286 verses. Reference: https://quran.com/al-baqarah",
+    "The dialogue is an educational classroom exchange, not a direct Quranic quotation."
+  ],
+  "sources": [
+    {
+      "claim": "Surah Al-Baqarah contains 286 verses.",
+      "reference": "https://quran.com/al-baqarah"
+    }
+  ]
+}

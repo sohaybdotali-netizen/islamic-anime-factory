@@ -1,0 +1,62 @@
+name: Render Noorani Class — Episode 003
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg and Urdu font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Apply episode-specific voice timing
+        run: python scripts/patch_episode_003_timing.py
+
+      - name: Render Episode 003 with ElevenLabs Eleven v4
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python scripts/render_episode.py \
+            --story episodes/episode-003/story.json \
+            --output output/episode-003/noorani-class-episode-003.mp4
+          test -s output/episode-003/noorani-class-episode-003.mp4
+          test -s output/episode-003/noorani-class-episode-003.metadata.json
+
+      - name: Add illustrated 286 reveal graphic
+        run: |
+          python scripts/add_episode_003_graphic.py \
+            --video output/episode-003/noorani-class-episode-003.mp4 \
+            --metadata output/episode-003/noorani-class-episode-003.metadata.json \
+            --graphic episodes/episode-003/assets/number-286-overlay.png
+
+      - name: Upload finished episode and audio tracks
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noorani-Class-Episode-003
+          path: |
+            output/episode-003/noorani-class-episode-003.mp4
+            output/episode-003/noorani-class-episode-003.metadata.json
+            output/episode-003/storyboard-contact-sheet.jpg
+            output/episode-003/episode-work/audio/scene-*.mp3
+          if-no-files-found: error
+          retention-days: 14
