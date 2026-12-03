@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "title": "سورۃ البقرہ میں کتنی آیات ہیں؟",
+  "model_id": "eleven_v4",
+  "language_code": "ur",
+  "output_format": "mp3_44100_128",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "speaker": "teacher",
+      "voice_id": "L1f58R08RFtEqY28c3BT",
+      "video": "assets/scene-01-ustad-asks-question.mp4",
+      "scene_duration_seconds": 7.0,
+      "speech_window": {
+        "start": 1.0,
+        "end": 4.7
+      },
+      "voice_direction": "Warm, curious, gentle elderly Pakistani Urdu teacher. Clear question with a natural rising finish.",
+      "phrases": [
+        "کیا آپ",
+        "سورۃ البقرہ",
+        "کا نام جانتے ہیں؟"
+      ]
+    },
+    {
+      "id": "scene-02",
+      "speaker": "student",
+      "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
+      "video": "assets/scene-02-student-answers.mp4",
+      "scene_duration_seconds": 7.0,
+      "speech_window": {
+        "start": 1.0,
+        "end": 4.8
+      },
+      "voice_direction": "Respectful, bright, sincere young Pakistani Urdu boy. Speak clearly and naturally to his teacher.",
+      "phrases": [
+        "جی استاد",
+        "محترم",
+        "یہ قرآن کی",
+        "ایک سورت ہے۔"
+      ]
+    },
+    {
+      "id": "scene-03",
+      "speaker": "teacher",
+      "voice_id": "L1f58R08RFtEqY28c3BT",
+      "video": "assets/scene-03-ustad-reveals-286.mp4",
+      "scene_duration_seconds": 6.0,
+      "speech_window": {
+        "start": 1.4,
+        "end": 4.0
+      },
+      "voice_direction": "Clear, reassuring, knowledgeable elderly Pakistani Urdu teacher. Give the number a little emphasis, without sounding theatrical.",
+      "phrases": [
+        "اس میں",
+        "دو سو",
+        "چھیاسی آیات ہیں۔"
+      ]
+    },
+    {
+      "id": "scene-04",
+      "speaker": "student",
+      "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
+      "video": "assets/scene-04-student-final-response.mp4",
+      "scene_duration_seconds": 7.0,
+      "speech_window": {
+        "start": 1.35,
+        "end": 4.7
+      },
+      "voice_direction": "Delighted, sincere, eager young Pakistani Urdu boy. Say SubhanAllah with wonder and finish enthusiastically.",
+      "phrases": [
+        "سبحان اللہ!",
+        "میں مزید",
+        "سیکھنا چاہتا ہوں۔"
+      ]
+    }
+  ]
+}

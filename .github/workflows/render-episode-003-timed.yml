@@ -1,0 +1,56 @@
+name: Render Noorani Class — Episode 003 (Phrase-Timed Voice)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-episode-003-timed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg and Urdu font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Render Episode 003 with phrase-level ElevenLabs timestamps
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python scripts/render_episode_003_phrase_timed.py \
+            --story episodes/episode-003/story.json \
+            --timeline episodes/episode-003/voice_timeline.json \
+            --output output/episode-003/noorani-class-episode-003-phrase-timed.mp4
+          test -s output/episode-003/noorani-class-episode-003-phrase-timed.mp4
+          test -s output/episode-003/noorani-class-episode-003-phrase-timed.metadata.json
+          test -s output/episode-003/voice_timing.json
+
+      - name: Upload phrase-timed video, audio and timing report
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noorani-Class-Episode-003-Phrase-Timed
+          path: |
+            output/episode-003/noorani-class-episode-003-phrase-timed.mp4
+            output/episode-003/noorani-class-episode-003-phrase-timed.metadata.json
+            output/episode-003/voice_timing.json
+            output/episode-003/storyboard-contact-sheet.jpg
+            output/episode-003/episode-work-timed/raw-audio/*.mp3
+            output/episode-003/episode-work-timed/phrases/**/*.wav
+          if-no-files-found: error
+          retention-days: 14
