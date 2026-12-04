@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "title": "کھانا کھانے کا سنت طریقہ",
+  "model_id": "eleven_v4",
+  "language_code": "ur",
+  "output_format": "mp3_44100_128",
+  "max_rate_change": 0.24,
+  "scenes": [
+    {
+      "id": "scene-01",
+      "speaker": "student",
+      "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
+      "video": "assets/scene-01-student-asks-question.mp4",
+      "scene_duration_seconds": 7.04,
+      "speech_window": {
+        "start": 1.2,
+        "end": 5.5
+      },
+      "voice_direction": "Curious, respectful young Pakistani Urdu boy. Ask naturally with a gentle rising question; clear, unhurried articulation.",
+      "phrases": [
+        "استاد محترم!",
+        "کھانا کیسے",
+        "شروع کرنا چاہیے؟"
+      ]
+    },
+    {
+      "id": "scene-02",
+      "speaker": "teacher",
+      "voice_id": "L1f58R08RFtEqY28c3BT",
+      "video": "assets/scene-02-ustad-teaches-bismillah.mp4",
+      "scene_duration_seconds": 7.04,
+      "speech_window": {
+        "start": 0.95,
+        "end": 4.75
+      },
+      "voice_direction": "Warm, clear elderly Pakistani Urdu teacher. Calm instructional pace; give gentle emphasis to Bismillah and right hand without sounding theatrical.",
+      "phrases": [
+        "پہلے بسم اللہ",
+        "پڑھو،",
+        "پھر دائیں ہاتھ",
+        "سے کھاؤ۔"
+      ]
+    },
+    {
+      "id": "scene-03",
+      "speaker": "student",
+      "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
+      "video": "assets/scene-03-student-asks-where-to-eat.mp4",
+      "scene_duration_seconds": 7.04,
+      "speech_window": {
+        "start": 1.2,
+        "end": 4.35
+      },
+      "voice_direction": "Curious young Pakistani Urdu boy. Ask a sincere question with natural upward intonation; do not rush the final word.",
+      "phrases": [
+        "اور پلیٹ میں",
+        "کہاں سے",
+        "کھاؤں؟"
+      ]
+    },
+    {
+      "id": "scene-04",
+      "speaker": "teacher",
+      "voice_id": "L1f58R08RFtEqY28c3BT",
+      "video": "assets/scene-04-ustad-explains-near-side.mp4",
+      "scene_duration_seconds": 7.04,
+      "speech_window": {
+        "start": 0.95,
+        "end": 4.75
+      },
+      "voice_direction": "Kind, patient elderly Pakistani Urdu teacher. Clear explanatory delivery with a slight natural pause after the first instruction.",
+      "phrases": [
+        "اپنے قریب سے",
+        "کھاؤ،",
+        "یہی ہمیں",
+        "سکھایا گیا ہے۔"
+      ]
+    }
+  ]
+}

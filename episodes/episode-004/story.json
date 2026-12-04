@@ -1,0 +1,68 @@
+{
+  "title": "کھانا کھانے کا سنت طریقہ",
+  "language": "ur-PK",
+  "tts": {
+    "provider": "elevenlabs",
+    "model_id": "eleven_v4",
+    "language_code": "ur"
+  },
+  "voices": {
+    "teacher": "L1f58R08RFtEqY28c3BT",
+    "student": "3T5Zbv3ekfwIvj6wyRNC"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "speaker": "student",
+      "video": "assets/scene-01-student-asks-question.mp4",
+      "text": "استاد محترم! کھانا کیسے شروع کرنا چاہیے؟",
+      "ttsText": "استاد محترم! کھانا کیسے شروع کرنا چاہیے؟",
+      "durationInSeconds": 7.04,
+      "caption": true
+    },
+    {
+      "id": "scene-02",
+      "speaker": "teacher",
+      "video": "assets/scene-02-ustad-teaches-bismillah.mp4",
+      "text": "پہلے بسم اللہ پڑھو، پھر دائیں ہاتھ سے کھاؤ۔",
+      "ttsText": "پہلے بسم اللہ پڑھو، پھر دائیں ہاتھ سے کھاؤ۔",
+      "durationInSeconds": 7.04,
+      "caption": true
+    },
+    {
+      "id": "scene-03",
+      "speaker": "student",
+      "video": "assets/scene-03-student-asks-where-to-eat.mp4",
+      "text": "اور پلیٹ میں کہاں سے کھاؤں؟",
+      "ttsText": "اور پلیٹ میں کہاں سے کھاؤں؟",
+      "durationInSeconds": 7.04,
+      "caption": true
+    },
+    {
+      "id": "scene-04",
+      "speaker": "teacher",
+      "video": "assets/scene-04-ustad-explains-near-side.mp4",
+      "text": "اپنے قریب سے کھاؤ، یہی ہمیں سکھایا گیا ہے۔",
+      "ttsText": "اپنے قریب سے کھاؤ، یہی ہمیں سکھایا گیا ہے۔",
+      "durationInSeconds": 7.04,
+      "caption": true
+    }
+  ],
+  "notes": [
+    "Episode 004 uses four approved Google Flow clips; source clip duration is 7.04 seconds each at 24 fps and 720x1280.",
+    "Final renderer outputs 1080x1920 at 24 fps by scaling the approved source clips.",
+    "Teacher voice: Naqi (existing approved voice ID). Student voice: Ahmad (existing approved voice ID). Do not substitute.",
+    "Voice is generated phrase-by-phrase through ElevenLabs Text-to-Dialogue with timestamps and fitted to observed mouth-movement windows.",
+    "The renderer rejects voice speed changes outside 0.76x–1.24x; do not force unnatural speech. Adjust timing or phrase plan if rejected.",
+    "Keep Urdu captions, original soft ambient bed, no vocals or percussion, speech target -19 LUFS and -2 dBTP.",
+    "Do not modify root story.json or Episodes 001–003.",
+    "Religious source listed in the approved 30-day plan: Sahih al-Bukhari 5376, sunnah.com. The classroom dialogue is a child-friendly explanation, not a verbatim quotation."
+  ],
+  "sources": [
+    {
+      "reference": "Sahih al-Bukhari 5376",
+      "site": "https://sunnah.com/bukhari/70/4",
+      "purpose": "Eating manners: say Bismillah, eat with the right hand, and eat from what is nearer."
+    }
+  ]
+}
