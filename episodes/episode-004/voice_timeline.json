@@ -48,8 +48,8 @@
       "video": "assets/scene-03-student-asks-where-to-eat.mp4",
       "scene_duration_seconds": 7.04,
       "speech_window": {
-        "start": 1.2,
-        "end": 4.35
+        "start": 1.45,
+        "end": 4.5
       },
       "voice_direction": "Curious young Pakistani Urdu boy. Ask a sincere question with natural upward intonation; do not rush the final word.",
       "phrases": [
