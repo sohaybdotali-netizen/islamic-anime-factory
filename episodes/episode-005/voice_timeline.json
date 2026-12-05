@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "title": "سلام کا جواب کیسے دیں؟",
+  "model_id": "eleven_v4",
+  "language_code": "ur",
+  "output_format": "mp3_44100_128",
+  "max_rate_change": 0.24,
+  "scenes": [
+    {
+      "id": "scene-01",
+      "speaker": "teacher",
+      "voice_id": "L1f58R08RFtEqY28c3BT",
+      "video": "assets/scene-01-ustad-asks-question.mp4",
+      "scene_duration_seconds": 7.93,
+      "speech_window": {
+        "start": 1.15,
+        "end": 5.3
+      },
+      "voice_direction": "Warm, kind elderly Pakistani Urdu teacher. Ask clearly and naturally with a gentle rising question.",
+      "phrases": [
+        "اگر کوئی ہمیں",
+        "سلام کرے",
+        "تو کیا کرنا چاہیے؟"
+      ]
+    },
+    {
+      "id": "scene-02",
+      "speaker": "student",
+      "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
+      "video": "assets/scene-02-student-answers.mp4",
+      "scene_duration_seconds": 8.042667,
+      "speech_window": {
+        "start": 1.75,
+        "end": 6.35
+      },
+      "voice_direction": "Respectful, cheerful young Pakistani Urdu boy. Say the greeting confidently and clearly, then explain with a natural bright finish.",
+      "phrases": [
+        "وعلیکم السلام",
+        "کہنا چاہیے!"
+      ]
+    },
+    {
+      "id": "scene-03",
+      "speaker": "teacher",
+      "voice_id": "L1f58R08RFtEqY28c3BT",
+      "video": "assets/scene-03-ustad-explains-better-reply.mp4",
+      "scene_duration_seconds": 7.93,
+      "speech_window": {
+        "start": 1.25,
+        "end": 5.1
+      },
+      "voice_direction": "Warm, encouraging elderly Pakistani Urdu teacher. Begin affirmatively, explain clearly and calmly.",
+      "phrases": [
+        "بالکل،",
+        "اور بہتر جواب دینا",
+        "بھی اچھا ہے۔"
+      ]
+    },
+    {
+      "id": "scene-04",
+      "speaker": "student",
+      "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
+      "video": "assets/scene-04-student-promises-to-reply.mp4",
+      "scene_duration_seconds": 7.04,
+      "speech_window": {
+        "start": 1.25,
+        "end": 4.25
+      },
+      "voice_direction": "Happy, sincere young Pakistani Urdu boy. Speak with cheerful confidence and natural enthusiasm.",
+      "phrases": [
+        "آج سے میں خوشی سے",
+        "سلام کا جواب",
+        "دوں گا۔"
+      ]
+    }
+  ]
+}

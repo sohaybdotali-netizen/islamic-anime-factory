@@ -1,0 +1,70 @@
+{
+  "title": "سلام کا جواب کیسے دیں؟",
+  "language": "ur-PK",
+  "tts": {
+    "provider": "elevenlabs",
+    "model_id": "eleven_v4",
+    "language_code": "ur"
+  },
+  "voices": {
+    "teacher": "L1f58R08RFtEqY28c3BT",
+    "student": "3T5Zbv3ekfwIvj6wyRNC"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "speaker": "teacher",
+      "video": "assets/scene-01-ustad-asks-question.mp4",
+      "text": "اگر کوئی ہمیں سلام کرے تو کیا کرنا چاہیے؟",
+      "ttsText": "اگر کوئی ہمیں سلام کرے تو کیا کرنا چاہیے؟",
+      "durationInSeconds": 7.93,
+      "caption": true
+    },
+    {
+      "id": "scene-02",
+      "speaker": "student",
+      "video": "assets/scene-02-student-answers.mp4",
+      "text": "وعلیکم السلام کہنا چاہیے!",
+      "ttsText": "وعلیکم السلام کہنا چاہیے!",
+      "durationInSeconds": 8.042667,
+      "caption": true
+    },
+    {
+      "id": "scene-03",
+      "speaker": "teacher",
+      "video": "assets/scene-03-ustad-explains-better-reply.mp4",
+      "text": "بالکل، اور بہتر جواب دینا بھی اچھا ہے۔",
+      "ttsText": "بالکل، اور بہتر جواب دینا بھی اچھا ہے۔",
+      "durationInSeconds": 7.93,
+      "caption": true
+    },
+    {
+      "id": "scene-04",
+      "speaker": "student",
+      "video": "assets/scene-04-student-promises-to-reply.mp4",
+      "text": "آج سے میں خوشی سے سلام کا جواب دوں گا۔",
+      "ttsText": "آج سے میں خوشی سے سلام کا جواب دوں گا۔",
+      "durationInSeconds": 7.04,
+      "caption": true
+    }
+  ],
+  "notes": [
+    "Episode 005 follows the approved Day 5 plan: سلام کا جواب کیسے دیں؟",
+    "All four Flow clips are the user-approved versions supplied in this conversation.",
+    "Teacher voice is Naqi; Student voice is Ahmad. Do not substitute voice IDs.",
+    "Use timestamped ElevenLabs Text-to-Dialogue. Fit generated phrases to the observed visible mouth-movement windows in voice_timeline.json.",
+    "Keep voice natural. If phrase audio is shorter than the speaking window, use natural pauses between phrases; never stretch unnaturally.",
+    "The timeline windows are visual estimates; inspect the timing report and final MP4 before publication.",
+    "Add Urdu captions during rendering. Add the greeting graphic in editing, not from generated Flow text.",
+    "Keep the ambient track soft and original, no vocals or percussion; speech loudness target -19 LUFS and -2 dBTP.",
+    "Do not modify root story.json or Episodes 001–004.",
+    "Religious reference: Qur’an 4:86. The classroom dialogue is an educational paraphrase, not a verbatim translation."
+  ],
+  "sources": [
+    {
+      "reference": "Qur’an 4:86",
+      "url": "https://quran.com/4/86",
+      "purpose": "Return a greeting with an equal or better greeting."
+    }
+  ]
+}
