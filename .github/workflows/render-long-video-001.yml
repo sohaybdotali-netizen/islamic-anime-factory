@@ -1,0 +1,66 @@
+name: Render Noorani Class — Long Video 001 (Islamic Months)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-long-video-001:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install FFmpeg and Urdu fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-core
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Validate all 15 approved clips before TTS
+        run: |
+          python scripts/render_long_video_001.py --validate-only
+      - name: Restore cached ElevenLabs audio and timing responses
+        uses: actions/cache/restore@v4
+        with:
+          path: output/long-video-001/episode-work/raw-audio
+          key: noorani-long-video-001-tts-${{ hashFiles('episodes/long-video-001/story.json', 'episodes/long-video-001/voice_timeline.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            noorani-long-video-001-tts-${{ hashFiles('episodes/long-video-001/story.json', 'episodes/long-video-001/voice_timeline.json') }}-
+      - name: Render 2-minute Islamic months lesson with timestamped voices
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python scripts/render_long_video_001.py \
+            --story episodes/long-video-001/story.json \
+            --timeline episodes/long-video-001/voice_timeline.json \
+            --output output/long-video-001/noorani-class-islamic-months.mp4
+          test -s output/long-video-001/noorani-class-islamic-months.mp4
+          test -s output/long-video-001/noorani-class-islamic-months.metadata.json
+          test -s output/long-video-001/voice_timing.json
+      - name: Save generated ElevenLabs audio cache even after partial failure
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: output/long-video-001/episode-work/raw-audio
+          key: noorani-long-video-001-tts-${{ hashFiles('episodes/long-video-001/story.json', 'episodes/long-video-001/voice_timeline.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload final video, timing report and review sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noorani-Class-Long-Video-001-Islamic-Months
+          path: |
+            output/long-video-001/noorani-class-islamic-months.mp4
+            output/long-video-001/noorani-class-islamic-months.metadata.json
+            output/long-video-001/voice_timing.json
+            output/long-video-001/storyboard-contact-sheet.jpg
+            output/long-video-001/episode-work/raw-audio/*.mp3
+          if-no-files-found: error
+          retention-days: 14
