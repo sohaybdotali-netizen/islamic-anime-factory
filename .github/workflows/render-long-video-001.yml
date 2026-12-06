@@ -35,6 +35,13 @@ jobs:
           key: noorani-long-video-001-tts-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             noorani-long-video-001-tts-
+      - name: Audit every timestamped voice window before rendering
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          python scripts/audit_long_video_001_timing.py \
+            --story episodes/long-video-001/story.json \
+            --timeline episodes/long-video-001/voice_timeline.json
       - name: Render 2-minute Islamic months lesson with timestamped voices
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}

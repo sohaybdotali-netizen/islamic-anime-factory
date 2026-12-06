@@ -55,3 +55,7 @@ GitHub Actions uploads Noorani-Class-Long-Video-001-Islamic-Months containing th
 
 CREDIT NOTE
 TTS calls are made only when the workflow is manually started. The workflow caches raw timestamped audio so a later retry can reuse successfully generated scene audio. The workflow may stop if any line cannot fit its reviewed mouth window within a safe speed range; it will not force unnatural speech.
+
+
+TIMING PREFLIGHT (added by the fix bundle)
+The workflow first requests/caches timestamped audio for every dialogue scene, then checks every line against the 1.24x natural-speed ceiling. It lists all timing failures before starting any video render. Once the windows are adjusted, the cached audio is reused on the next run.
