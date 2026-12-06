@@ -1,559 +1,561 @@
 {
-  "schema_version": 1,
-  "title": "اسلامی سال کے بارہ مہینے | Noorani Class",
-  "model_id": "eleven_v4",
-  "language_code": "ur",
-  "output_format": "mp3_44100_128",
-  "max_rate_change": 0.24,
-  "target_resolution": "1920x1080",
-  "fps": 24,
-  "note": "Speech windows are visual timing targets reviewed from the submitted Flow clips. Timestamped TTS durations are fitted conservatively; one-word answers are not stretched to fill the whole mouth window. The centered month graphic starts at the actual scheduled answer start.",
-  "scenes": [
-    {
-      "id": "intro",
-      "kind": "intro",
-      "video": "assets/intro.mp4",
-      "duration_seconds": 7.93,
-      "lines": [
-        {
-          "id": "intro_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "بچو! بارہ مہینوں کے نام سیکھیں۔",
-          "phrases": [
-            "بچو!",
-            "بارہ مہینوں کے نام سیکھیں۔"
-          ],
-          "window": {
-            "start": 1.65,
-            "end": 4.4
-          }
-        },
-        {
-          "id": "intro_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "جی استاد محترم!",
-          "phrases": [
-            "جی استاد محترم!"
-          ],
-          "window": {
-            "start": 4.55,
-            "end": 6.6
-          }
-        }
-      ]
-    },
-    {
-      "id": "month-01",
-      "kind": "month",
-      "month_index": 1,
-      "month_name": "محرم",
-      "video": "assets/month-01-muharram.mp4",
-      "duration_seconds": 7.93,
-      "lines": [
-        {
-          "id": "m01_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "پہلا مہینہ کون سا ہے؟",
-          "phrases": [
-            "پہلا مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 1.25,
-            "end": 4.65
-          }
-        },
-        {
-          "id": "m01_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "محرم!",
-          "phrases": [
-            "محرم!"
-          ],
-          "window": {
-            "start": 5.25,
-            "end": 7.25
-          },
-          "month_reveal": "محرم"
-        }
-      ],
-      "mask_bottom_text": false
-    },
-    {
-      "id": "month-02",
-      "kind": "month",
-      "month_index": 2,
-      "month_name": "صفر",
-      "video": "assets/month-02-safar.mp4",
-      "duration_seconds": 7.93,
-      "lines": [
-        {
-          "id": "m02_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "دوسرا مہینہ کون سا ہے؟",
-          "phrases": [
-            "دوسرا مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 2.0,
-            "end": 3.9
-          }
-        },
-        {
-          "id": "m02_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "صفر!",
-          "phrases": [
-            "صفر!"
-          ],
-          "window": {
-            "start": 6.1,
-            "end": 7.5
-          },
-          "month_reveal": "صفر"
-        }
-      ],
-      "mask_bottom_text": false
-    },
-    {
-      "id": "month-03",
-      "kind": "month",
-      "month_index": 3,
-      "month_name": "ربیع الاول",
-      "video": "assets/month-03-rabi-al-awwal.mp4",
-      "duration_seconds": 7.93,
-      "lines": [
-        {
-          "id": "m03_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "تیسرا مہینہ کون سا ہے؟",
-          "phrases": [
-            "تیسرا مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 2.0,
-            "end": 3.75
-          }
-        },
-        {
-          "id": "m03_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "ربیع الاول!",
-          "phrases": [
-            "ربیع الاول!"
-          ],
-          "window": {
-            "start": 4.5,
-            "end": 7.25
-          },
-          "month_reveal": "ربیع الاول"
-        }
-      ],
-      "mask_bottom_text": false
-    },
-    {
-      "id": "month-04",
-      "kind": "month",
-      "month_index": 4,
-      "month_name": "ربیع الثانی",
-      "video": "assets/month-04-rabi-al-thani.mp4",
-      "duration_seconds": 8.0,
-      "lines": [
-        {
-          "id": "m04_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "چوتھا مہینہ کون سا ہے؟",
-          "phrases": [
-            "چوتھا مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 2.0,
-            "end": 5.1
-          }
-        },
-        {
-          "id": "m04_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "ربیع الثانی!",
-          "phrases": [
-            "ربیع الثانی!"
-          ],
-          "window": {
-            "start": 5.5,
-            "end": 7.75
-          },
-          "month_reveal": "ربیع الثانی"
-        }
-      ],
-      "mask_bottom_text": true
-    },
-    {
-      "id": "month-05",
-      "kind": "month",
-      "month_index": 5,
-      "month_name": "جمادی الاول",
-      "video": "assets/month-05-jumada-al-awwal.mp4",
-      "duration_seconds": 7.93,
-      "lines": [
-        {
-          "id": "m05_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "پانچواں مہینہ کون سا ہے؟",
-          "phrases": [
-            "پانچواں مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 2.2,
-            "end": 3.9
-          }
-        },
-        {
-          "id": "m05_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "جمادی الاول!",
-          "phrases": [
-            "جمادی الاول!"
-          ],
-          "window": {
-            "start": 6.55,
-            "end": 7.9
-          },
-          "month_reveal": "جمادی الاول"
-        }
-      ],
-      "mask_bottom_text": false
-    },
-    {
-      "id": "month-06",
-      "kind": "month",
-      "month_index": 6,
-      "month_name": "جمادی الثانی",
-      "video": "assets/month-06-jumada-al-thani.mp4",
-      "duration_seconds": 8.0,
-      "lines": [
-        {
-          "id": "m06_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "چھٹا مہینہ کون سا ہے؟",
-          "phrases": [
-            "چھٹا مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 1.6,
-            "end": 3.4
-          }
-        },
-        {
-          "id": "m06_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "جمادی الثانی!",
-          "phrases": [
-            "جمادی الثانی!"
-          ],
-          "window": {
-            "start": 5.5,
-            "end": 7.55
-          },
-          "month_reveal": "جمادی الثانی"
-        }
-      ],
-      "mask_bottom_text": false
-    },
-    {
-      "id": "month-07",
-      "kind": "month",
-      "month_index": 7,
-      "month_name": "رجب",
-      "video": "assets/month-07-rajab.mp4",
-      "duration_seconds": 7.93,
-      "lines": [
-        {
-          "id": "m07_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "ساتواں مہینہ کون سا ہے؟",
-          "phrases": [
-            "ساتواں مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 2.0,
-            "end": 3.6
-          }
-        },
-        {
-          "id": "m07_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "رجب!",
-          "phrases": [
-            "رجب!"
-          ],
-          "window": {
-            "start": 5.25,
-            "end": 7.4
-          },
-          "month_reveal": "رجب"
-        }
-      ],
-      "mask_bottom_text": false
-    },
-    {
-      "id": "month-08",
-      "kind": "month",
-      "month_index": 8,
-      "month_name": "شعبان",
-      "video": "assets/month-08-shaban.mp4",
-      "duration_seconds": 8.0,
-      "lines": [
-        {
-          "id": "m08_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "آٹھواں مہینہ کون سا ہے؟",
-          "phrases": [
-            "آٹھواں مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 1.9,
-            "end": 4.1
-          }
-        },
-        {
-          "id": "m08_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "شعبان!",
-          "phrases": [
-            "شعبان!"
-          ],
-          "window": {
-            "start": 6.2,
-            "end": 7.75
-          },
-          "month_reveal": "شعبان"
-        }
-      ],
-      "mask_bottom_text": false
-    },
-    {
-      "id": "month-09",
-      "kind": "month",
-      "month_index": 9,
-      "month_name": "رمضان",
-      "video": "assets/month-09-ramadan.mp4",
-      "duration_seconds": 7.93,
-      "lines": [
-        {
-          "id": "m09_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "نواں مہینہ کون سا ہے؟",
-          "phrases": [
-            "نواں مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 1.25,
-            "end": 3.4
-          }
-        },
-        {
-          "id": "m09_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "رمضان!",
-          "phrases": [
-            "رمضان!"
-          ],
-          "window": {
-            "start": 5.75,
-            "end": 7.05
-          },
-          "month_reveal": "رمضان"
-        }
-      ],
-      "mask_bottom_text": false
-    },
-    {
-      "id": "month-10",
-      "kind": "month",
-      "month_index": 10,
-      "month_name": "شوال",
-      "video": "assets/month-10-shawwal.mp4",
-      "duration_seconds": 7.93,
-      "lines": [
-        {
-          "id": "m10_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "دسواں مہینہ کون سا ہے؟",
-          "phrases": [
-            "دسواں مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 2.1,
-            "end": 3.5
-          }
-        },
-        {
-          "id": "m10_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "شوال!",
-          "phrases": [
-            "شوال!"
-          ],
-          "window": {
-            "start": 5.8,
-            "end": 7.2
-          },
-          "month_reveal": "شوال"
-        }
-      ],
-      "mask_bottom_text": false
-    },
-    {
-      "id": "month-11",
-      "kind": "month",
-      "month_index": 11,
-      "month_name": "ذوالقعدہ",
-      "video": "assets/month-11-dhul-qadah.mp4",
-      "duration_seconds": 8.0,
-      "lines": [
-        {
-          "id": "m11_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "گیارھواں مہینہ کون سا ہے؟",
-          "phrases": [
-            "گیارھواں مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 2.0,
-            "end": 3.75
-          }
-        },
-        {
-          "id": "m11_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "ذوالقعدہ!",
-          "phrases": [
-            "ذوالقعدہ!"
-          ],
-          "window": {
-            "start": 5.0,
-            "end": 7.0
-          },
-          "month_reveal": "ذوالقعدہ"
-        }
-      ],
-      "mask_bottom_text": false
-    },
-    {
-      "id": "month-12",
-      "kind": "month",
-      "month_index": 12,
-      "month_name": "ذوالحجہ",
-      "video": "assets/month-12-dhul-hijjah.mp4",
-      "duration_seconds": 7.93,
-      "lines": [
-        {
-          "id": "m12_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "بارہواں مہینہ کون سا ہے؟",
-          "phrases": [
-            "بارہواں مہینہ",
-            "کون سا ہے؟"
-          ],
-          "window": {
-            "start": 1.75,
-            "end": 3.75
-          }
-        },
-        {
-          "id": "m12_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "ذوالحجہ!",
-          "phrases": [
-            "ذوالحجہ!"
-          ],
-          "window": {
-            "start": 4.25,
-            "end": 6.25
-          },
-          "month_reveal": "ذوالحجہ"
-        }
-      ],
-      "mask_bottom_text": false
-    },
-    {
-      "id": "recap",
-      "kind": "recap",
-      "video": "assets/recap.mp4",
-      "duration_seconds": 8.0,
-      "lines": []
-    },
-    {
-      "id": "ending",
-      "kind": "ending",
-      "video": "assets/ending.mp4",
-      "duration_seconds": 7.93,
-      "lines": [
-        {
-          "id": "ending_teacher",
-          "speaker": "teacher",
-          "voice_id": "L1f58R08RFtEqY28c3BT",
-          "text": "ماشاءاللہ! اسلامی سال میں بارہ مہینے ہیں۔",
-          "phrases": [
-            "ماشاءاللہ!",
-            "اسلامی سال میں بارہ مہینے ہیں۔"
-          ],
-          "window": {
-            "start": 1.9,
-            "end": 3.6
-          }
-        },
-        {
-          "id": "ending_student",
-          "speaker": "student",
-          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
-          "text": "جی استاد! میں سب کے نام یاد رکھوں گا!",
-          "phrases": [
-            "جی استاد!",
-            "میں سب کے نام یاد رکھوں گا!"
-          ],
-          "window": {
-            "start": 4.5,
-            "end": 7.25
-          }
-        }
-      ]
-    }
-  ]
+    "schema_version":  1,
+    "title":  "اسلامی سال کے بارہ مہینے | Noorani Class",
+    "model_id":  "eleven_v4",
+    "language_code":  "ur",
+    "output_format":  "mp3_44100_128",
+    "max_rate_change":  0.24,
+    "target_resolution":  "1920x1080",
+    "fps":  24,
+    "note":  "Speech windows are visual timing targets reviewed from the submitted Flow clips. Timestamped TTS durations are fitted conservatively; one-word answers are not stretched to fill the whole mouth window. The centered month graphic starts at the actual scheduled answer start.",
+    "scenes":  [
+                   {
+                       "id":  "intro",
+                       "kind":  "intro",
+                       "video":  "assets/intro.mp4",
+                       "duration_seconds":  7.93,
+                       "lines":  [
+                                     {
+                                         "id":  "intro_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "بچو! بارہ مہینوں کے نام سیکھیں۔",
+                                         "phrases":  [
+                                                         "بچو!",
+                                                         "بارہ مہینوں کے نام سیکھیں۔"
+                                                     ],
+                                         "window":  {
+                                                        "start":  1.65,
+                                                        "end":  4.4
+                                                    }
+                                     },
+                                     {
+                                         "id":  "intro_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "جی استاد محترم!",
+                                         "phrases":  [
+                                                         "جی استاد محترم!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  4.55,
+                                                        "end":  6.6
+                                                    }
+                                     }
+                                 ]
+                   },
+                   {
+                       "id":  "month-01",
+                       "kind":  "month",
+                       "month_index":  1,
+                       "month_name":  "محرم",
+                       "video":  "assets/month-01-muharram.mp4",
+                       "duration_seconds":  7.93,
+                       "lines":  [
+                                     {
+                                         "id":  "m01_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "پہلا مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "پہلا مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  1.25,
+                                                        "end":  4.65
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m01_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "محرم!",
+                                         "phrases":  [
+                                                         "محرم!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  5.25,
+                                                        "end":  7.25
+                                                    },
+                                         "month_reveal":  "محرم"
+                                     }
+                                 ],
+                       "mask_bottom_text":  false
+                   },
+                   {
+                       "id":  "month-02",
+                       "kind":  "month",
+                       "month_index":  2,
+                       "month_name":  "صفر",
+                       "video":  "assets/month-02-safar.mp4",
+                       "duration_seconds":  7.93,
+                       "lines":  [
+                                     {
+                                         "id":  "m02_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "دوسرا مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "دوسرا مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  2.0,
+                                                        "end":  3.9
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m02_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "صفر!",
+                                         "phrases":  [
+                                                         "صفر!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  6.1,
+                                                        "end":  7.5
+                                                    },
+                                         "month_reveal":  "صفر"
+                                     }
+                                 ],
+                       "mask_bottom_text":  false
+                   },
+                   {
+                       "id":  "month-03",
+                       "kind":  "month",
+                       "month_index":  3,
+                       "month_name":  "ربیع الاول",
+                       "video":  "assets/month-03-rabi-al-awwal.mp4",
+                       "duration_seconds":  7.93,
+                       "lines":  [
+                                     {
+                                         "id":  "m03_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "تیسرا مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "تیسرا مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  2.0,
+                                                        "end":  3.75
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m03_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "ربیع الاول!",
+                                         "phrases":  [
+                                                         "ربیع الاول!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  4.5,
+                                                        "end":  7.25
+                                                    },
+                                         "month_reveal":  "ربیع الاول"
+                                     }
+                                 ],
+                       "mask_bottom_text":  false
+                   },
+                   {
+                       "id":  "month-04",
+                       "kind":  "month",
+                       "month_index":  4,
+                       "month_name":  "ربیع الثانی",
+                       "video":  "assets/month-04-rabi-al-thani.mp4",
+                       "duration_seconds":  8.0,
+                       "lines":  [
+                                     {
+                                         "id":  "m04_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "چوتھا مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "چوتھا مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  2.0,
+                                                        "end":  5.1
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m04_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "ربیع الثانی!",
+                                         "phrases":  [
+                                                         "ربیع الثانی!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  5.5,
+                                                        "end":  7.75
+                                                    },
+                                         "month_reveal":  "ربیع الثانی"
+                                     }
+                                 ],
+                       "mask_bottom_text":  true
+                   },
+                   {
+                       "id":  "month-05",
+                       "kind":  "month",
+                       "month_index":  5,
+                       "month_name":  "جمادی الاول",
+                       "video":  "assets/month-05-jumada-al-awwal.mp4",
+                       "duration_seconds":  7.93,
+                       "lines":  [
+                                     {
+                                         "id":  "m05_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "پانچواں مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "پانچواں مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  2.2,
+                                                        "end":  3.9
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m05_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "جمادی الاول!",
+                                         "phrases":  [
+                                                         "جمادی الاول!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  6.55,
+                                                        "end":  7.9
+                                                    },
+                                         "month_reveal":  "جمادی الاول"
+                                     }
+                                 ],
+                       "mask_bottom_text":  false
+                   },
+                   {
+                       "id":  "month-06",
+                       "kind":  "month",
+                       "month_index":  6,
+                       "month_name":  "جمادی الثانی",
+                       "video":  "assets/month-06-jumada-al-thani.mp4",
+                       "duration_seconds":  8.0,
+                       "lines":  [
+                                     {
+                                         "id":  "m06_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "چھٹا مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "چھٹا مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  1.6,
+                                                        "end":  3.4
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m06_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "جمادی الثانی!",
+                                         "phrases":  [
+                                                         "جمادی الثانی!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  5.5,
+                                                        "end":  7.55
+                                                    },
+                                         "month_reveal":  "جمادی الثانی"
+                                     }
+                                 ],
+                       "mask_bottom_text":  false
+                   },
+                   {
+                       "id":  "month-07",
+                       "kind":  "month",
+                       "month_index":  7,
+                       "month_name":  "رجب",
+                       "video":  "assets/month-07-rajab.mp4",
+                       "duration_seconds":  7.93,
+                       "lines":  [
+                                     {
+                                         "id":  "m07_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "ساتواں مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "ساتواں مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  1.85,
+                                                        "end":  3.75
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m07_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "رجب!",
+                                         "phrases":  [
+                                                         "رجب!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  5.25,
+                                                        "end":  7.4
+                                                    },
+                                         "month_reveal":  "رجب"
+                                     }
+                                 ],
+                       "mask_bottom_text":  false
+                   },
+                   {
+                       "id":  "month-08",
+                       "kind":  "month",
+                       "month_index":  8,
+                       "month_name":  "شعبان",
+                       "video":  "assets/month-08-shaban.mp4",
+                       "duration_seconds":  8.0,
+                       "lines":  [
+                                     {
+                                         "id":  "m08_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "آٹھواں مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "آٹھواں مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  1.9,
+                                                        "end":  4.1
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m08_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "شعبان!",
+                                         "phrases":  [
+                                                         "شعبان!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  6.2,
+                                                        "end":  7.75
+                                                    },
+                                         "month_reveal":  "شعبان"
+                                     }
+                                 ],
+                       "mask_bottom_text":  false
+                   },
+                   {
+                       "id":  "month-09",
+                       "kind":  "month",
+                       "month_index":  9,
+                       "month_name":  "رمضان",
+                       "video":  "assets/month-09-ramadan.mp4",
+                       "duration_seconds":  7.93,
+                       "lines":  [
+                                     {
+                                         "id":  "m09_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "نواں مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "نواں مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  1.25,
+                                                        "end":  3.4
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m09_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "رمضان!",
+                                         "phrases":  [
+                                                         "رمضان!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  5.75,
+                                                        "end":  7.05
+                                                    },
+                                         "month_reveal":  "رمضان"
+                                     }
+                                 ],
+                       "mask_bottom_text":  false
+                   },
+                   {
+                       "id":  "month-10",
+                       "kind":  "month",
+                       "month_index":  10,
+                       "month_name":  "شوال",
+                       "video":  "assets/month-10-shawwal.mp4",
+                       "duration_seconds":  7.93,
+                       "lines":  [
+                                     {
+                                         "id":  "m10_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "دسواں مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "دسواں مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  1.8,
+                                                        "end":  3.8
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m10_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "شوال!",
+                                         "phrases":  [
+                                                         "شوال!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  5.8,
+                                                        "end":  7.2
+                                                    },
+                                         "month_reveal":  "شوال"
+                                     }
+                                 ],
+                       "mask_bottom_text":  false
+                   },
+                   {
+                       "id":  "month-11",
+                       "kind":  "month",
+                       "month_index":  11,
+                       "month_name":  "ذوالقعدہ",
+                       "video":  "assets/month-11-dhul-qadah.mp4",
+                       "duration_seconds":  8.0,
+                       "lines":  [
+                                     {
+                                         "id":  "m11_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "گیارھواں مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "گیارھواں مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  2.0,
+                                                        "end":  3.75
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m11_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "ذوالقعدہ!",
+                                         "phrases":  [
+                                                         "ذوالقعدہ!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  5.0,
+                                                        "end":  7.0
+                                                    },
+                                         "month_reveal":  "ذوالقعدہ"
+                                     }
+                                 ],
+                       "mask_bottom_text":  false
+                   },
+                   {
+                       "id":  "month-12",
+                       "kind":  "month",
+                       "month_index":  12,
+                       "month_name":  "ذوالحجہ",
+                       "video":  "assets/month-12-dhul-hijjah.mp4",
+                       "duration_seconds":  7.93,
+                       "lines":  [
+                                     {
+                                         "id":  "m12_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "بارہواں مہینہ کون سا ہے؟",
+                                         "phrases":  [
+                                                         "بارہواں مہینہ",
+                                                         "کون سا ہے؟"
+                                                     ],
+                                         "window":  {
+                                                        "start":  1.75,
+                                                        "end":  3.75
+                                                    }
+                                     },
+                                     {
+                                         "id":  "m12_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "ذوالحجہ!",
+                                         "phrases":  [
+                                                         "ذوالحجہ!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  4.25,
+                                                        "end":  6.25
+                                                    },
+                                         "month_reveal":  "ذوالحجہ"
+                                     }
+                                 ],
+                       "mask_bottom_text":  false
+                   },
+                   {
+                       "id":  "recap",
+                       "kind":  "recap",
+                       "video":  "assets/recap.mp4",
+                       "duration_seconds":  8.0,
+                       "lines":  [
+
+                                 ]
+                   },
+                   {
+                       "id":  "ending-v2",
+                       "kind":  "ending",
+                       "video":  "assets/ending.mp4",
+                       "duration_seconds":  7.93,
+                       "lines":  [
+                                     {
+                                         "id":  "ending_teacher",
+                                         "speaker":  "teacher",
+                                         "voice_id":  "L1f58R08RFtEqY28c3BT",
+                                         "text":  "ماشاءاللہ! شاباش!",
+                                         "phrases":  [
+                                                         "ماشاءاللہ!",
+                                                         "شاباش!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  1.8,
+                                                        "end":  3.75
+                                                    }
+                                     },
+                                     {
+                                         "id":  "ending_student",
+                                         "speaker":  "student",
+                                         "voice_id":  "3T5Zbv3ekfwIvj6wyRNC",
+                                         "text":  "جی استاد! میں سب کے نام یاد رکھوں گا!",
+                                         "phrases":  [
+                                                         "جی استاد!",
+                                                         "میں سب کے نام یاد رکھوں گا!"
+                                                     ],
+                                         "window":  {
+                                                        "start":  4.5,
+                                                        "end":  7.25
+                                                    }
+                                     }
+                                 ]
+                   }
+               ]
 }
