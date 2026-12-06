@@ -117,47 +117,104 @@ def atempo_chain(speed: float) -> str:
     return ",".join(f"atempo={x:.6f}" for x in parts)
 
 def fit_and_place_line(raw_mp3: Path, line: dict[str,Any], indices: list[int], segments: dict[int,dict[str,Any]], work: Path, scene_duration: float, max_change: float):
-    window=line["window"]; ws=float(window["start"]); we=float(window["end"]); span=we-ws
-    if not (0<=ws<we<=scene_duration): raise RuntimeError(f"Invalid window for {line['id']}: {ws}-{we}")
-    items=[]
-    for idx in indices:
-        seg=segments[idx]; a=float(seg["start_time_seconds"]); b=float(seg["end_time_seconds"])
-        if b<=a: raise RuntimeError(f"Non-positive TTS segment for {line['id']}")
-        items.append((idx,a,b,b-a))
-    source_total=sum(x[3] for x in items)
-    if source_total<=0: raise RuntimeError(f"No speech duration for {line['id']}")
-    low,high=1-max_change,1+max_change
-    # If speech is too long, speed up gently only within the explicit limit.
-    speed=source_total/span if source_total>span else 1.0
-    if speed>high:
-        raise RuntimeError(f"{line['id']} needs {speed:.3f}x speed but the safe limit is {high:.2f}x. Widen this line's window or shorten the script; no audio is distorted.")
-    # For several phrase parts, use silent phrase gaps to fill a longer mouth window.
-    # A single-word answer stays at its natural pace; its visual card can hold longer.
-    pause_each=(span-(source_total/speed))/(len(items)-1) if len(items)>1 and source_total/speed<span else 0.0
-    cursor=ws; phrase_files=[]; records=[]
-    pdir=work/"phrases"/line["id"]; pdir.mkdir(parents=True,exist_ok=True)
-    for n,(idx,a,b,dur) in enumerate(items,1):
-        target=dur/speed
-        p=pdir/f"phrase-{n:02d}.wav"
-        af=(f"atrim=start={a:.6f}:end={b:.6f},asetpts=PTS-STARTPTS,{atempo_chain(speed)},aresample=24000,"
-            f"apad=pad_dur={target:.6f},atrim=duration={target:.6f},afade=t=out:st={max(0,target-.025):.6f}:d=0.025")
-        run(["ffmpeg","-y","-v","error","-i",str(raw_mp3),"-af",af,"-ar","24000","-ac","1","-c:a","pcm_s16le",str(p)])
-        video_start=cursor; video_end=cursor+target
-        pause_after=pause_each if n<len(items) else 0.0
-        phrase_files.append(p)
-        records.append({"input_index":idx,"text":line["phrases"][n-1],"source_start":round(a,4),"source_end":round(b,4),"video_start":round(video_start,4),"video_end":round(video_end,4),"speed_factor":round(speed,4),"pause_after":round(pause_after,4)})
-        cursor=video_end+pause_after
-    # Compose this line in a full scene-length silent bed.
-    aligned=work/"line-audio"/f"{line['id']}.wav"; aligned.parent.mkdir(parents=True,exist_ok=True)
-    cmd=["ffmpeg","-y","-v","error","-f","lavfi","-t",f"{scene_duration:.4f}","-i","anullsrc=r=24000:cl=mono"]
-    for p in phrase_files: cmd += ["-i",str(p)]
-    f=[]; labels=["[0:a]"]
-    for i,r in enumerate(records,1):
-        delay=max(0,round(r["video_start"]*1000)); tag=f"[p{i}]"; f.append(f"[{i}:a]adelay={delay}|{delay}{tag}"); labels.append(tag)
-    fc=";".join(f)+";"+"".join(labels)+f"amix=inputs={len(labels)}:duration=first:normalize=0,atrim=duration={scene_duration:.4f}[out]"
-    cmd += ["-filter_complex",fc,"-map","[out]","-ar","24000","-ac","1","-c:a","pcm_s16le",str(aligned)]
+    """Place every generated phrase at its own reviewed mouth-movement window."""
+    spoken_phrases = line.get("tts_phrases", line["phrases"])
+    if len(indices) != len(spoken_phrases):
+        raise RuntimeError(f"Phrase/input count mismatch for {line['id']}")
+    windows = line.get("phrase_windows")
+    if windows is None:
+        if len(indices) == 1:
+            windows = [line["window"]]
+        else:
+            # Safe fallback for any legacy multi-phrase line not explicitly
+            # reviewed: allocate contiguous windows in proportion to the
+            # actual timestamped segment durations. Do not add artificial gaps.
+            durations = []
+            for idx in indices:
+                seg = segments[idx]
+                a = float(seg["start_time_seconds"]); b = float(seg["end_time_seconds"])
+                if b <= a:
+                    raise RuntimeError(f"Non-positive TTS segment for {line['id']}")
+                durations.append(b-a)
+            total = sum(durations)
+            cursor = float(line["window"]["start"])
+            span = float(line["window"]["end"]) - cursor
+            windows = []
+            for n, duration in enumerate(durations):
+                piece = span * duration / total
+                end = float(line["window"]["end"]) if n == len(durations)-1 else cursor + piece
+                windows.append({"start": cursor, "end": end})
+                cursor = end
+    if len(windows) != len(indices):
+        raise RuntimeError(f"phrase_windows count does not match phrases for {line['id']}")
+
+    safe_limit = 1.0 + max_change
+    phrase_files = []
+    records = []
+    pdir = work / "phrases" / line["id"]
+    pdir.mkdir(parents=True, exist_ok=True)
+
+    for n, (idx, phrase, win) in enumerate(zip(indices, spoken_phrases, windows), 1):
+        ws = float(win["start"]); we = float(win["end"]); span = we - ws
+        if not (0 <= ws < we <= scene_duration):
+            raise RuntimeError(f"Invalid phrase window for {line['id']} phrase {n}: {ws}-{we}")
+        seg = segments[idx]
+        source_start = float(seg["start_time_seconds"])
+        source_end = float(seg["end_time_seconds"])
+        duration = source_end - source_start
+        if duration <= 0:
+            raise RuntimeError(f"Non-positive TTS segment for {line['id']} phrase {n}")
+        speed = duration / span if duration > span else 1.0
+        if speed > safe_limit + 1e-9:
+            raise RuntimeError(
+                f"{line['id']} phrase {n} ({phrase}) needs {speed:.3f}x speed; "
+                f"safe limit is {safe_limit:.2f}x. Adjust this phrase window; no audio is distorted."
+            )
+        target = duration / speed
+        phrase_path = pdir / f"phrase-{n:02d}.wav"
+        af = (
+            f"atrim=start={source_start:.6f}:end={source_end:.6f},"
+            f"asetpts=PTS-STARTPTS,{atempo_chain(speed)},aresample=24000,"
+            f"afade=t=out:st={max(0.0,target-0.025):.6f}:d=0.025"
+        )
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(raw_mp3), "-af", af,
+             "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(phrase_path)])
+        phrase_files.append(phrase_path)
+        records.append({
+            "input_index": idx,
+            "text": phrase,
+            "source_start": round(source_start, 4),
+            "source_end": round(source_end, 4),
+            "video_start": round(ws, 4),
+            "video_end": round(ws + target, 4),
+            "window_end": round(we, 4),
+            "speed_factor": round(speed, 4),
+            "pause_after": round(max(0.0, we - (ws + target)), 4),
+        })
+
+    aligned = work / "line-audio" / f"{line['id']}.wav"
+    aligned.parent.mkdir(parents=True, exist_ok=True)
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-t", f"{scene_duration:.4f}",
+           "-i", "anullsrc=r=24000:cl=mono"]
+    for phrase_path in phrase_files:
+        cmd += ["-i", str(phrase_path)]
+    filters = []
+    labels = ["[0:a]"]
+    for i, record in enumerate(records, 1):
+        delay = max(0, round(record["video_start"] * 1000))
+        tag = f"[p{i}]"
+        filters.append(f"[{i}:a]adelay={delay}|{delay}{tag}")
+        labels.append(tag)
+    filter_graph = ";".join(filters) + ";" + "".join(labels) + (
+        f"amix=inputs={len(labels)}:duration=first:normalize=0,"
+        f"atrim=duration={scene_duration:.4f}[out]"
+    )
+    cmd += ["-filter_complex", filter_graph, "-map", "[out]", "-ar", "24000", "-ac", "1",
+            "-c:a", "pcm_s16le", str(aligned)]
     run(cmd)
-    return aligned,records,records[0]["video_start"],records[-1]["video_end"]
+    first = min(r["video_start"] for r in records)
+    last = max(r["video_end"] for r in records)
+    return aligned, records, first, last
 
 def create_scene_voice(scene: dict[str,Any], timeline_scene: dict[str,Any], work: Path, model: str, language: str, fmt: str, max_change: float):
     duration=float(scene["duration_seconds"])
@@ -169,7 +226,8 @@ def create_scene_voice(scene: dict[str,Any], timeline_scene: dict[str,Any], work
     inputs=[]; index_groups=[]
     for line in lines:
         ids=[]
-        for phrase in line["phrases"]:
+        spoken_phrases = line.get("tts_phrases", line["phrases"])
+        for phrase in spoken_phrases:
             ids.append(len(inputs)); inputs.append({"text":phrase,"voice_id":line["voice_id"]})
         index_groups.append(ids)
     raw=work/"raw-audio"/f"{scene['id']}.mp3"; side=raw.with_suffix(".timing.json")
