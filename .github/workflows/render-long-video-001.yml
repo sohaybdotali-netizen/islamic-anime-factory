@@ -1,4 +1,4 @@
-name: Render Noorani Class — Long Video 001 (Islamic Months)
+name: Render Noorani Class â€” Long Video 001 (Islamic Months)
 
 on:
   workflow_dispatch:
@@ -32,9 +32,9 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: output/long-video-001/episode-work/raw-audio
-          key: noorani-long-video-001-tts-${{ hashFiles('episodes/long-video-001/story.json', 'episodes/long-video-001/voice_timeline.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: noorani-long-video-001-tts-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            noorani-long-video-001-tts-${{ hashFiles('episodes/long-video-001/story.json', 'episodes/long-video-001/voice_timeline.json') }}-
+            noorani-long-video-001-tts-
       - name: Render 2-minute Islamic months lesson with timestamped voices
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -51,7 +51,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: output/long-video-001/episode-work/raw-audio
-          key: noorani-long-video-001-tts-${{ hashFiles('episodes/long-video-001/story.json', 'episodes/long-video-001/voice_timeline.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: noorani-long-video-001-tts-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload final video, timing report and review sheet
         uses: actions/upload-artifact@v4
         with:
