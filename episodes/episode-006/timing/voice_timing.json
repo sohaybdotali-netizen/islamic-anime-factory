@@ -1,0 +1,937 @@
+{
+  "episode": "006",
+  "title": "والدین سے اچھا سلوک کیسے کریں؟",
+  "status": "generated_audio_timestamps; scene_prompts_not_yet_written",
+  "timestamp_source": "ElevenLabs Text-to-Dialogue with timestamps API response",
+  "model_id": "eleven_v4",
+  "language_code": "ur",
+  "output_format": "mp3_44100_128",
+  "target_duration_seconds": 50.0,
+  "measured_sequence_duration_seconds": 50.0,
+  "duration_policy": "No audio is sped up, stretched, truncated or given invented speaking windows. If generated voices exceed the target, retain their real duration and flag for editorial review.",
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "title": "کھیل میں مصروف محمد علی",
+      "visual_brief": "Warm family living room. Mohammad Ali plays with toys on a rug. Ammi stands near the dining table and gently asks him for help. During Ammi's line only Ammi speaks; Mohammad Ali listens with his mouth closed. During Mohammad Ali's reply he looks toward Ammi and speaks; Ammi listens silently.",
+      "audio_file": "output/episode-006/voice-assets/raw-scenes/scene-01.mp3",
+      "audio_duration_seconds": 6.24,
+      "recordings": [
+        {
+          "recording_id": "V01",
+          "character": "ammi",
+          "voice_id": "qdco8xGXiMJZ4OMhnmh8",
+          "voice_direction": "Warm, gentle and caring mother; natural request, not theatrical.",
+          "text": "محمد علی بیٹا، ذرا میری مدد کرو گے؟",
+          "segment_start_seconds": 0.0,
+          "segment_end_seconds": 3.36,
+          "speech_duration_seconds": 3.36,
+          "phrase_alignment": "2/2",
+          "phrases": [
+            {
+              "id": "V01-P1",
+              "text": "محمد علی بیٹا،",
+              "start_seconds": 0.0,
+              "end_seconds": 1.68,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "محمد",
+                  "start_seconds": 0.0,
+                  "end_seconds": 0.4
+                },
+                {
+                  "text": "علی",
+                  "start_seconds": 0.48,
+                  "end_seconds": 0.64
+                },
+                {
+                  "text": "بیٹا،",
+                  "start_seconds": 0.88,
+                  "end_seconds": 1.68
+                }
+              ],
+              "scene_video_start_seconds": 0.35,
+              "scene_video_end_seconds": 2.03,
+              "episode_start_seconds": 0.35,
+              "episode_end_seconds": 2.03
+            },
+            {
+              "id": "V01-P2",
+              "text": "ذرا میری مدد کرو گے؟",
+              "start_seconds": 1.76,
+              "end_seconds": 3.36,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "ذرا",
+                  "start_seconds": 1.76,
+                  "end_seconds": 2.0
+                },
+                {
+                  "text": "میری",
+                  "start_seconds": 2.04,
+                  "end_seconds": 2.24
+                },
+                {
+                  "text": "مدد",
+                  "start_seconds": 2.28,
+                  "end_seconds": 2.56
+                },
+                {
+                  "text": "کرو",
+                  "start_seconds": 2.64,
+                  "end_seconds": 2.8
+                },
+                {
+                  "text": "گے؟",
+                  "start_seconds": 2.88,
+                  "end_seconds": 3.36
+                }
+              ],
+              "scene_video_start_seconds": 2.11,
+              "scene_video_end_seconds": 3.71,
+              "episode_start_seconds": 2.11,
+              "episode_end_seconds": 3.71
+            }
+          ],
+          "scene_video_start_seconds": 0.35,
+          "scene_video_end_seconds": 3.71,
+          "episode_start_seconds": 0.35,
+          "episode_end_seconds": 3.71
+        },
+        {
+          "recording_id": "V02",
+          "character": "mohammad_ali",
+          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
+          "voice_direction": "Distracted, playful child; slightly dismissive, not rude or angry.",
+          "text": "امی، ابھی نہیں! میں کھیل رہا ہوں۔",
+          "segment_start_seconds": 3.36,
+          "segment_end_seconds": 6.32,
+          "speech_duration_seconds": 2.96,
+          "phrase_alignment": "2/2",
+          "phrases": [
+            {
+              "id": "V02-P1",
+              "text": "امی، ابھی نہیں!",
+              "start_seconds": 3.36,
+              "end_seconds": 4.96,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "امی،",
+                  "start_seconds": 3.36,
+                  "end_seconds": 4.0
+                },
+                {
+                  "text": "ابھی",
+                  "start_seconds": 4.08,
+                  "end_seconds": 4.32
+                },
+                {
+                  "text": "نہیں!",
+                  "start_seconds": 4.36,
+                  "end_seconds": 4.96
+                }
+              ],
+              "scene_video_start_seconds": 3.71,
+              "scene_video_end_seconds": 5.31,
+              "episode_start_seconds": 3.71,
+              "episode_end_seconds": 5.31
+            },
+            {
+              "id": "V02-P2",
+              "text": "میں کھیل رہا ہوں۔",
+              "start_seconds": 5.0,
+              "end_seconds": 6.32,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "میں",
+                  "start_seconds": 5.0,
+                  "end_seconds": 5.12
+                },
+                {
+                  "text": "کھیل",
+                  "start_seconds": 5.2,
+                  "end_seconds": 5.44
+                },
+                {
+                  "text": "رہا",
+                  "start_seconds": 5.52,
+                  "end_seconds": 5.76
+                },
+                {
+                  "text": "ہوں۔",
+                  "start_seconds": 5.8,
+                  "end_seconds": 6.32
+                }
+              ],
+              "scene_video_start_seconds": 5.35,
+              "scene_video_end_seconds": 6.67,
+              "episode_start_seconds": 5.35,
+              "episode_end_seconds": 6.67
+            }
+          ],
+          "scene_video_start_seconds": 3.71,
+          "scene_video_end_seconds": 6.67,
+          "episode_start_seconds": 3.71,
+          "episode_end_seconds": 6.67
+        }
+      ],
+      "voice_generation_cached": true,
+      "scene_lead_in_seconds": 0.35,
+      "scene_tail_seconds": 0.45,
+      "scene_duration_seconds": 8.0,
+      "planned_scene_duration_seconds": 8.0,
+      "required_end_card_hold_seconds": 0.0,
+      "additional_silent_hold_seconds": 0.96,
+      "episode_start_seconds": 0.0,
+      "flow_clip_limit_seconds": 8.0,
+      "requires_clip_split": false
+    },
+    {
+      "scene_id": "scene-02",
+      "title": "امی ابو کی مصروفیت",
+      "visual_brief": "Abu enters, notices Ammi preparing the dining table and offers to help. Abu is the only speaking character; Ammi listens and reacts silently.",
+      "audio_file": "output/episode-006/voice-assets/raw-scenes/scene-02.mp3",
+      "audio_duration_seconds": 4.16,
+      "recordings": [
+        {
+          "recording_id": "V03",
+          "character": "abu",
+          "voice_id": "L1f58R08RFtEqY28c3BT",
+          "voice_direction": "Kind and practical father; warm, supportive conversational delivery.",
+          "text": "آج تو امی بہت کام کر رہی ہیں، میں بھی مدد کرتا ہوں۔",
+          "segment_start_seconds": 0.0,
+          "segment_end_seconds": 4.24,
+          "speech_duration_seconds": 4.24,
+          "phrase_alignment": "2/2",
+          "phrases": [
+            {
+              "id": "V03-P1",
+              "text": "آج تو امی بہت کام کر رہی ہیں،",
+              "start_seconds": 0.0,
+              "end_seconds": 2.64,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "آج",
+                  "start_seconds": 0.0,
+                  "end_seconds": 0.32
+                },
+                {
+                  "text": "تو",
+                  "start_seconds": 0.4,
+                  "end_seconds": 0.48
+                },
+                {
+                  "text": "امی",
+                  "start_seconds": 0.56,
+                  "end_seconds": 0.8
+                },
+                {
+                  "text": "بہت",
+                  "start_seconds": 0.88,
+                  "end_seconds": 1.28
+                },
+                {
+                  "text": "کام",
+                  "start_seconds": 1.32,
+                  "end_seconds": 1.52
+                },
+                {
+                  "text": "کر",
+                  "start_seconds": 1.6,
+                  "end_seconds": 1.68
+                },
+                {
+                  "text": "رہی",
+                  "start_seconds": 1.76,
+                  "end_seconds": 2.0
+                },
+                {
+                  "text": "ہیں،",
+                  "start_seconds": 2.04,
+                  "end_seconds": 2.64
+                }
+              ],
+              "scene_video_start_seconds": 0.35,
+              "scene_video_end_seconds": 2.99,
+              "episode_start_seconds": 8.35,
+              "episode_end_seconds": 10.99
+            },
+            {
+              "id": "V03-P2",
+              "text": "میں بھی مدد کرتا ہوں۔",
+              "start_seconds": 2.72,
+              "end_seconds": 4.24,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "میں",
+                  "start_seconds": 2.72,
+                  "end_seconds": 2.84
+                },
+                {
+                  "text": "بھی",
+                  "start_seconds": 2.88,
+                  "end_seconds": 2.96
+                },
+                {
+                  "text": "مدد",
+                  "start_seconds": 3.0,
+                  "end_seconds": 3.28
+                },
+                {
+                  "text": "کرتا",
+                  "start_seconds": 3.32,
+                  "end_seconds": 3.6
+                },
+                {
+                  "text": "ہوں۔",
+                  "start_seconds": 3.64,
+                  "end_seconds": 4.24
+                }
+              ],
+              "scene_video_start_seconds": 3.07,
+              "scene_video_end_seconds": 4.59,
+              "episode_start_seconds": 11.07,
+              "episode_end_seconds": 12.59
+            }
+          ],
+          "scene_video_start_seconds": 0.35,
+          "scene_video_end_seconds": 4.59,
+          "episode_start_seconds": 8.35,
+          "episode_end_seconds": 12.59
+        }
+      ],
+      "voice_generation_cached": true,
+      "scene_lead_in_seconds": 0.35,
+      "scene_tail_seconds": 0.45,
+      "scene_duration_seconds": 7.0,
+      "planned_scene_duration_seconds": 7.0,
+      "required_end_card_hold_seconds": 0.0,
+      "additional_silent_hold_seconds": 2.04,
+      "episode_start_seconds": 8.0,
+      "flow_clip_limit_seconds": 8.0,
+      "requires_clip_split": false
+    },
+    {
+      "scene_id": "scene-03",
+      "title": "محمد علی کو احساس ہوتا ہے",
+      "visual_brief": "Mohammad Ali looks from his toys to his busy parents, pauses thoughtfully, and realizes he should help. Mohammad Ali speaks; both parents remain silent listeners.",
+      "audio_file": "output/episode-006/voice-assets/raw-scenes/scene-03.mp3",
+      "audio_duration_seconds": 4.72,
+      "recordings": [
+        {
+          "recording_id": "V04",
+          "character": "mohammad_ali",
+          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
+          "voice_direction": "Thoughtful realization followed by a sincere, brighter decision.",
+          "text": "امی ابو دونوں کام کر رہے ہیں۔ مجھے بھی ان کی مدد کرنی چاہیے!",
+          "segment_start_seconds": 0.0,
+          "segment_end_seconds": 4.8,
+          "speech_duration_seconds": 4.8,
+          "phrase_alignment": "2/2",
+          "phrases": [
+            {
+              "id": "V04-P1",
+              "text": "امی ابو دونوں کام کر رہے ہیں۔",
+              "start_seconds": 0.0,
+              "end_seconds": 2.8,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "امی",
+                  "start_seconds": 0.0,
+                  "end_seconds": 0.4
+                },
+                {
+                  "text": "ابو",
+                  "start_seconds": 0.72,
+                  "end_seconds": 1.04
+                },
+                {
+                  "text": "دونوں",
+                  "start_seconds": 1.2,
+                  "end_seconds": 1.48
+                },
+                {
+                  "text": "کام",
+                  "start_seconds": 1.52,
+                  "end_seconds": 1.68
+                },
+                {
+                  "text": "کر",
+                  "start_seconds": 1.76,
+                  "end_seconds": 1.88
+                },
+                {
+                  "text": "رہے",
+                  "start_seconds": 1.92,
+                  "end_seconds": 2.16
+                },
+                {
+                  "text": "ہیں۔",
+                  "start_seconds": 2.2,
+                  "end_seconds": 2.8
+                }
+              ],
+              "scene_video_start_seconds": 0.35,
+              "scene_video_end_seconds": 3.15,
+              "episode_start_seconds": 15.35,
+              "episode_end_seconds": 18.15
+            },
+            {
+              "id": "V04-P2",
+              "text": "مجھے بھی ان کی مدد کرنی چاہیے!",
+              "start_seconds": 2.88,
+              "end_seconds": 4.8,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "مجھے",
+                  "start_seconds": 2.88,
+                  "end_seconds": 3.12
+                },
+                {
+                  "text": "بھی",
+                  "start_seconds": 3.16,
+                  "end_seconds": 3.253
+                },
+                {
+                  "text": "ان",
+                  "start_seconds": 3.28,
+                  "end_seconds": 3.36
+                },
+                {
+                  "text": "کی",
+                  "start_seconds": 3.44,
+                  "end_seconds": 3.52
+                },
+                {
+                  "text": "مدد",
+                  "start_seconds": 3.6,
+                  "end_seconds": 3.84
+                },
+                {
+                  "text": "کرنی",
+                  "start_seconds": 3.88,
+                  "end_seconds": 4.12
+                },
+                {
+                  "text": "چاہیے!",
+                  "start_seconds": 4.16,
+                  "end_seconds": 4.8
+                }
+              ],
+              "scene_video_start_seconds": 3.23,
+              "scene_video_end_seconds": 5.15,
+              "episode_start_seconds": 18.23,
+              "episode_end_seconds": 20.15
+            }
+          ],
+          "scene_video_start_seconds": 0.35,
+          "scene_video_end_seconds": 5.15,
+          "episode_start_seconds": 15.35,
+          "episode_end_seconds": 20.15
+        }
+      ],
+      "voice_generation_cached": true,
+      "scene_lead_in_seconds": 0.35,
+      "scene_tail_seconds": 0.45,
+      "scene_duration_seconds": 8.0,
+      "planned_scene_duration_seconds": 8.0,
+      "required_end_card_hold_seconds": 0.0,
+      "additional_silent_hold_seconds": 2.48,
+      "episode_start_seconds": 15.0,
+      "flow_clip_limit_seconds": 8.0,
+      "requires_clip_split": false
+    },
+    {
+      "scene_id": "scene-04",
+      "title": "مدد اور خوشی",
+      "visual_brief": "Mohammad Ali puts away toys, helps set the table and hands Abu his book. Mohammad Ali speaks first; Ammi replies proudly. During each line, the other characters keep their mouths closed and react silently.",
+      "audio_file": "output/episode-006/voice-assets/raw-scenes/scene-04.mp3",
+      "audio_duration_seconds": 5.76,
+      "recordings": [
+        {
+          "recording_id": "V05",
+          "character": "mohammad_ali",
+          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
+          "voice_direction": "Cheerful, helpful and sincere; clear childlike energy.",
+          "text": "امی، یہ لیجیے! ابو، میں آپ کی بھی مدد کرتا ہوں۔",
+          "segment_start_seconds": 0.0,
+          "segment_end_seconds": 4.4,
+          "speech_duration_seconds": 4.4,
+          "phrase_alignment": "2/2",
+          "phrases": [
+            {
+              "id": "V05-P1",
+              "text": "امی، یہ لیجیے!",
+              "start_seconds": 0.0,
+              "end_seconds": 1.76,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "امی،",
+                  "start_seconds": 0.0,
+                  "end_seconds": 0.64
+                },
+                {
+                  "text": "یہ",
+                  "start_seconds": 0.72,
+                  "end_seconds": 0.88
+                },
+                {
+                  "text": "لیجیے!",
+                  "start_seconds": 0.92,
+                  "end_seconds": 1.76
+                }
+              ],
+              "scene_video_start_seconds": 0.35,
+              "scene_video_end_seconds": 2.11,
+              "episode_start_seconds": 23.35,
+              "episode_end_seconds": 25.11
+            },
+            {
+              "id": "V05-P2",
+              "text": "ابو، میں آپ کی بھی مدد کرتا ہوں۔",
+              "start_seconds": 1.88,
+              "end_seconds": 4.4,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "ابو،",
+                  "start_seconds": 1.88,
+                  "end_seconds": 2.48
+                },
+                {
+                  "text": "میں",
+                  "start_seconds": 2.52,
+                  "end_seconds": 2.72
+                },
+                {
+                  "text": "آپ",
+                  "start_seconds": 2.84,
+                  "end_seconds": 3.0
+                },
+                {
+                  "text": "کی",
+                  "start_seconds": 3.04,
+                  "end_seconds": 3.12
+                },
+                {
+                  "text": "بھی",
+                  "start_seconds": 3.147,
+                  "end_seconds": 3.24
+                },
+                {
+                  "text": "مدد",
+                  "start_seconds": 3.28,
+                  "end_seconds": 3.52
+                },
+                {
+                  "text": "کرتا",
+                  "start_seconds": 3.6,
+                  "end_seconds": 3.88
+                },
+                {
+                  "text": "ہوں۔",
+                  "start_seconds": 3.92,
+                  "end_seconds": 4.4
+                }
+              ],
+              "scene_video_start_seconds": 2.23,
+              "scene_video_end_seconds": 4.75,
+              "episode_start_seconds": 25.23,
+              "episode_end_seconds": 27.75
+            }
+          ],
+          "scene_video_start_seconds": 0.35,
+          "scene_video_end_seconds": 4.75,
+          "episode_start_seconds": 23.35,
+          "episode_end_seconds": 27.75
+        },
+        {
+          "recording_id": "V06",
+          "character": "ammi",
+          "voice_id": "qdco8xGXiMJZ4OMhnmh8",
+          "voice_direction": "Proud, loving and encouraging mother.",
+          "text": "شاباش بیٹا!",
+          "segment_start_seconds": 4.4,
+          "segment_end_seconds": 5.84,
+          "speech_duration_seconds": 1.44,
+          "phrase_alignment": "1/1",
+          "phrases": [
+            {
+              "id": "V06-P1",
+              "text": "شاباش بیٹا!",
+              "start_seconds": 4.4,
+              "end_seconds": 5.84,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "شاباش",
+                  "start_seconds": 4.4,
+                  "end_seconds": 5.12
+                },
+                {
+                  "text": "بیٹا!",
+                  "start_seconds": 5.2,
+                  "end_seconds": 5.84
+                }
+              ],
+              "scene_video_start_seconds": 4.75,
+              "scene_video_end_seconds": 6.19,
+              "episode_start_seconds": 27.75,
+              "episode_end_seconds": 29.19
+            }
+          ],
+          "scene_video_start_seconds": 4.75,
+          "scene_video_end_seconds": 6.19,
+          "episode_start_seconds": 27.75,
+          "episode_end_seconds": 29.19
+        }
+      ],
+      "voice_generation_cached": true,
+      "scene_lead_in_seconds": 0.35,
+      "scene_tail_seconds": 0.45,
+      "scene_duration_seconds": 8.0,
+      "planned_scene_duration_seconds": 8.0,
+      "required_end_card_hold_seconds": 0.0,
+      "additional_silent_hold_seconds": 1.44,
+      "episode_start_seconds": 23.0,
+      "flow_clip_limit_seconds": 8.0,
+      "requires_clip_split": false
+    },
+    {
+      "scene_id": "scene-05",
+      "title": "پیارا سا گیت",
+      "visual_brief": "The family shares a happy moment. Mohammad Ali performs the approved four-line refrain himself. Both parents listen warmly. Mohammad Ali is the only singer; no parent lip-sync and no narrator.",
+      "audio_file": "output/episode-006/voice-assets/raw-scenes/scene-05.mp3",
+      "audio_duration_seconds": 10.0,
+      "recordings": [
+        {
+          "recording_id": "SONG-01",
+          "character": "mohammad_ali",
+          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
+          "voice_direction": "Mohammad Ali sings the four approved Urdu lines himself in a simple, sweet, childlike melody. Singing tag is experimental and must be auditioned before animation.",
+          "text": "امی ابو کا رکھوں خیال،\nان کی خدمت، نیک عمل۔\nنرم زباں اور پیاری بات،\nخوشیوں سے بھر جائے ہر دن رات!",
+          "segment_start_seconds": 0.0,
+          "segment_end_seconds": 10.0,
+          "speech_duration_seconds": 10.0,
+          "phrase_alignment": "4/4",
+          "phrases": [
+            {
+              "id": "S01",
+              "text": "امی ابو کا رکھوں خیال،",
+              "start_seconds": 0.08,
+              "end_seconds": 2.4,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "امی",
+                  "start_seconds": 0.08,
+                  "end_seconds": 0.48
+                },
+                {
+                  "text": "ابو",
+                  "start_seconds": 0.64,
+                  "end_seconds": 0.88
+                },
+                {
+                  "text": "کا",
+                  "start_seconds": 0.96,
+                  "end_seconds": 1.08
+                },
+                {
+                  "text": "رکھوں",
+                  "start_seconds": 1.12,
+                  "end_seconds": 1.48
+                },
+                {
+                  "text": "خیال،",
+                  "start_seconds": 1.52,
+                  "end_seconds": 2.4
+                }
+              ],
+              "scene_video_start_seconds": 0.43,
+              "scene_video_end_seconds": 2.75,
+              "episode_start_seconds": 31.43,
+              "episode_end_seconds": 33.75
+            },
+            {
+              "id": "S02",
+              "text": "ان کی خدمت، نیک عمل۔",
+              "start_seconds": 2.48,
+              "end_seconds": 4.96,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "ان",
+                  "start_seconds": 2.48,
+                  "end_seconds": 2.64
+                },
+                {
+                  "text": "کی",
+                  "start_seconds": 2.72,
+                  "end_seconds": 2.8
+                },
+                {
+                  "text": "خدمت،",
+                  "start_seconds": 2.88,
+                  "end_seconds": 3.68
+                },
+                {
+                  "text": "نیک",
+                  "start_seconds": 3.76,
+                  "end_seconds": 4.0
+                },
+                {
+                  "text": "عمل۔",
+                  "start_seconds": 4.2,
+                  "end_seconds": 4.96
+                }
+              ],
+              "scene_video_start_seconds": 2.83,
+              "scene_video_end_seconds": 5.31,
+              "episode_start_seconds": 33.83,
+              "episode_end_seconds": 36.31
+            },
+            {
+              "id": "S03",
+              "text": "نرم زباں اور پیاری بات،",
+              "start_seconds": 5.04,
+              "end_seconds": 7.44,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "نرم",
+                  "start_seconds": 5.04,
+                  "end_seconds": 5.36
+                },
+                {
+                  "text": "زباں",
+                  "start_seconds": 5.44,
+                  "end_seconds": 5.92
+                },
+                {
+                  "text": "اور",
+                  "start_seconds": 6.04,
+                  "end_seconds": 6.16
+                },
+                {
+                  "text": "پیاری",
+                  "start_seconds": 6.32,
+                  "end_seconds": 6.64
+                },
+                {
+                  "text": "بات،",
+                  "start_seconds": 6.72,
+                  "end_seconds": 7.44
+                }
+              ],
+              "scene_video_start_seconds": 5.39,
+              "scene_video_end_seconds": 7.79,
+              "episode_start_seconds": 36.39,
+              "episode_end_seconds": 38.79
+            },
+            {
+              "id": "S04",
+              "text": "خوشیوں سے بھر جائے ہر دن رات!",
+              "start_seconds": 7.48,
+              "end_seconds": 10.0,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "خوشیوں",
+                  "start_seconds": 7.48,
+                  "end_seconds": 7.88
+                },
+                {
+                  "text": "سے",
+                  "start_seconds": 7.92,
+                  "end_seconds": 8.16
+                },
+                {
+                  "text": "بھر",
+                  "start_seconds": 8.24,
+                  "end_seconds": 8.4
+                },
+                {
+                  "text": "جائے",
+                  "start_seconds": 8.48,
+                  "end_seconds": 8.88
+                },
+                {
+                  "text": "ہر",
+                  "start_seconds": 8.96,
+                  "end_seconds": 9.08
+                },
+                {
+                  "text": "دن",
+                  "start_seconds": 9.12,
+                  "end_seconds": 9.28
+                },
+                {
+                  "text": "رات!",
+                  "start_seconds": 9.36,
+                  "end_seconds": 10.0
+                }
+              ],
+              "scene_video_start_seconds": 7.83,
+              "scene_video_end_seconds": 10.35,
+              "episode_start_seconds": 38.83,
+              "episode_end_seconds": 41.35
+            }
+          ],
+          "scene_video_start_seconds": 0.35,
+          "scene_video_end_seconds": 10.35,
+          "episode_start_seconds": 31.35,
+          "episode_end_seconds": 41.35
+        }
+      ],
+      "voice_generation_cached": true,
+      "scene_lead_in_seconds": 0.35,
+      "scene_tail_seconds": 0.45,
+      "scene_duration_seconds": 12.0,
+      "planned_scene_duration_seconds": 12.0,
+      "required_end_card_hold_seconds": 0.0,
+      "additional_silent_hold_seconds": 1.2,
+      "episode_start_seconds": 31.0,
+      "flow_clip_limit_seconds": 8.0,
+      "requires_clip_split": true,
+      "flow_clip_segments": [
+        {
+          "clip_id": "scene-05A",
+          "start_seconds": 0.0,
+          "end_seconds": 5.35,
+          "duration_seconds": 5.35,
+          "phrase_ids": [
+            "S01",
+            "S02"
+          ],
+          "split_note": "Ends in the measured pause after S02, before S03 begins."
+        },
+        {
+          "clip_id": "scene-05B",
+          "start_seconds": 5.35,
+          "end_seconds": 12.0,
+          "duration_seconds": 6.65,
+          "phrase_ids": [
+            "S03",
+            "S04"
+          ],
+          "split_note": "Begins in the measured pause before S03; continue Mohammad Ali singing."
+        }
+      ]
+    },
+    {
+      "scene_id": "scene-06",
+      "title": "سبق اور اختتام",
+      "visual_brief": "Mohammad Ali lovingly hugs both parents and says his final promise. After the line finishes, all three hold the embrace silently. Add the end card later in editing, not inside Flow footage.",
+      "audio_file": "output/episode-006/voice-assets/raw-scenes/scene-06.mp3",
+      "audio_duration_seconds": 2.24,
+      "recordings": [
+        {
+          "recording_id": "V07",
+          "character": "mohammad_ali",
+          "voice_id": "3T5Zbv3ekfwIvj6wyRNC",
+          "voice_direction": "Sincere, loving promise; soft confidence while hugging both parents.",
+          "text": "میں ہمیشہ آپ کی عزت کروں گا!",
+          "segment_start_seconds": 0.0,
+          "segment_end_seconds": 2.32,
+          "speech_duration_seconds": 2.32,
+          "phrase_alignment": "2/2",
+          "phrases": [
+            {
+              "id": "V07-P1",
+              "text": "میں ہمیشہ",
+              "start_seconds": 0.0,
+              "end_seconds": 0.8,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "میں",
+                  "start_seconds": 0.0,
+                  "end_seconds": 0.16
+                },
+                {
+                  "text": "ہمیشہ",
+                  "start_seconds": 0.24,
+                  "end_seconds": 0.8
+                }
+              ],
+              "scene_video_start_seconds": 0.35,
+              "scene_video_end_seconds": 1.15,
+              "episode_start_seconds": 43.35,
+              "episode_end_seconds": 44.15
+            },
+            {
+              "id": "V07-P2",
+              "text": "آپ کی عزت کروں گا!",
+              "start_seconds": 0.88,
+              "end_seconds": 2.32,
+              "alignment_status": "character_aligned",
+              "words": [
+                {
+                  "text": "آپ",
+                  "start_seconds": 0.88,
+                  "end_seconds": 1.0
+                },
+                {
+                  "text": "کی",
+                  "start_seconds": 1.04,
+                  "end_seconds": 1.2
+                },
+                {
+                  "text": "عزت",
+                  "start_seconds": 1.36,
+                  "end_seconds": 1.6
+                },
+                {
+                  "text": "کروں",
+                  "start_seconds": 1.64,
+                  "end_seconds": 1.893
+                },
+                {
+                  "text": "گا!",
+                  "start_seconds": 1.947,
+                  "end_seconds": 2.32
+                }
+              ],
+              "scene_video_start_seconds": 1.23,
+              "scene_video_end_seconds": 2.67,
+              "episode_start_seconds": 44.23,
+              "episode_end_seconds": 45.67
+            }
+          ],
+          "scene_video_start_seconds": 0.35,
+          "scene_video_end_seconds": 2.67,
+          "episode_start_seconds": 43.35,
+          "episode_end_seconds": 45.67
+        }
+      ],
+      "voice_generation_cached": true,
+      "scene_lead_in_seconds": 0.35,
+      "scene_tail_seconds": 0.45,
+      "scene_duration_seconds": 7.0,
+      "planned_scene_duration_seconds": 7.0,
+      "required_end_card_hold_seconds": 1.8,
+      "additional_silent_hold_seconds": 2.16,
+      "episode_start_seconds": 43.0,
+      "flow_clip_limit_seconds": 8.0,
+      "requires_clip_split": false,
+      "additional_end_card_hold_to_target_seconds": 0.0
+    }
+  ],
+  "generation_summary": {
+    "scene_audio_files": 6,
+    "generated_this_run": 0,
+    "reused_from_cache": 6,
+    "total_recordings": 8,
+    "phrase_alignment_failures": 0
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "episode": "006",
+  "title": "والدین سے اچھا سلوک کیسے کریں؟",
+  "voice_generation": "NOT RUN — existing approved ElevenLabs recordings reused",
+  "source_audio": "All original Google Flow audio streams removed; only the approved replacement tracks are audible",
+  "output": {
+    "file": "Noorani-Class-Episode-006-Final-50s.mp4",
+    "duration_seconds": 50.021,
+    "resolution": "1080x1920",
+    "fps": 24
+  },
+  "clips": [
+    {
+      "scene": "scene-01",
+      "duration_seconds": 8.0,
+      "source_video": "scene-01.mp4",
+      "approved_voice_track": "scene-01.mp3",
+      "voice_source_start_seconds": 0.0,
+      "voice_segment_seconds": 6.269388,
+      "voice_overlay_lead_in_seconds": 0.35,
+      "source_video_audio": "removed; replacement track only"
+    },
+    {
+      "scene": "scene-02",
+      "duration_seconds": 7.0,
+      "source_video": "scene-02.mp4",
+      "approved_voice_track": "scene-02.mp3",
+      "voice_source_start_seconds": 0.0,
+      "voice_segment_seconds": 4.205714,
+      "voice_overlay_lead_in_seconds": 0.35,
+      "source_video_audio": "removed; replacement track only"
+    },
+    {
+      "scene": "scene-03",
+      "duration_seconds": 8.0,
+      "source_video": "scene-03.mp4",
+      "approved_voice_track": "scene-03.mp3",
+      "voice_source_start_seconds": 0.0,
+      "voice_segment_seconds": 4.754286,
+      "voice_overlay_lead_in_seconds": 0.35,
+      "source_video_audio": "removed; replacement track only"
+    },
+    {
+      "scene": "scene-04",
+      "duration_seconds": 8.0,
+      "source_video": "scene-04.mp4",
+      "approved_voice_track": "scene-04.mp3",
+      "voice_source_start_seconds": 0.0,
+      "voice_segment_seconds": 5.799184,
+      "voice_overlay_lead_in_seconds": 0.35,
+      "source_video_audio": "removed; replacement track only"
+    },
+    {
+      "scene": "scene-05A",
+      "duration_seconds": 5.375,
+      "source_video": "scene-05A.mp4",
+      "approved_voice_track": "scene-05.mp3",
+      "voice_source_start_seconds": 0.0,
+      "voice_segment_seconds": 5.0,
+      "voice_overlay_lead_in_seconds": 0.35,
+      "source_video_audio": "removed; replacement track only"
+    },
+    {
+      "scene": "scene-05B",
+      "duration_seconds": 6.625,
+      "source_video": "scene-05B.mp4",
+      "approved_voice_track": "scene-05.mp3",
+      "voice_source_start_seconds": 5.0,
+      "voice_segment_seconds": 5.03102,
+      "voice_overlay_lead_in_seconds": 0.0,
+      "source_video_audio": "removed; replacement track only"
+    },
+    {
+      "scene": "scene-06",
+      "duration_seconds": 7.0,
+      "source_video": "scene-06.mp4",
+      "approved_voice_track": "scene-06.mp3",
+      "voice_source_start_seconds": 0.0,
+      "voice_segment_seconds": 2.272653,
+      "voice_overlay_lead_in_seconds": 0.35,
+      "source_video_audio": "removed; replacement track only"
+    }
+  ],
+  "order": [
+    "scene-01",
+    "scene-02",
+    "scene-03",
+    "scene-04",
+    "scene-05A",
+    "scene-05B",
+    "scene-06"
+  ],
+  "song_split": "Continuous: segment A plays source 0–5.0s after 0.35s lead-in; segment B resumes source at 5.0s immediately at the cut.",
+  "end_card": "Not added; per approved story, end card is a later edit."
+}

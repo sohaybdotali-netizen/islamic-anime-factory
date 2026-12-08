@@ -1,0 +1,51 @@
+name: Render Noorani Class Episode 006 Voice Mix
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "episodes/episode-006/source-scenes/**"
+      - "episodes/episode-006/voice-assets/**"
+      - "scripts/render_episode_006_voice_mix.py"
+      - ".github/workflows/render-episode-006-voice-mix.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Verify required inputs
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          root = Path("episodes/episode-006")
+          scenes = ["scene-01", "scene-02", "scene-03", "scene-04", "scene-05A", "scene-05B", "scene-06"]
+          for name in scenes:
+              path = root / "source-scenes" / f"{name}.mp4"
+              if not path.is_file():
+                  raise SystemExit(f"Missing visual: {path}")
+          for name in ["scene-01", "scene-02", "scene-03", "scene-04", "scene-05", "scene-06"]:
+              path = root / "voice-assets" / f"{name}.mp3"
+              if not path.is_file():
+                  raise SystemExit(f"Missing approved voice: {path}")
+          print("All 7 visual clips and 6 approved voice recordings are present.")
+          PY
+      - name: Render episode with existing ElevenLabs audio
+        run: python scripts/render_episode_006_voice_mix.py
+      - name: Upload final video and scene renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noorani-Class-Episode-006-Voice-Mixed-Final
+          path: output/episode-006/voice-mixed/
+          if-no-files-found: error
+          retention-days: 14
