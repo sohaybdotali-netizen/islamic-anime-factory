@@ -1,0 +1,66 @@
+name: Render Noorani Class Episode 006 — Final Assembly
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "episodes/episode-006/source-scenes/**"
+      - "episodes/episode-006/voice-assets/**"
+      - "episodes/episode-006/timing/voice_timing.json"
+      - "scripts/render_episode_006_final.py"
+      - ".github/workflows/render-episode-006-final.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  render-final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg and Urdu font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fontconfig fonts-noto-core
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install render dependencies
+        run: python -m pip install --upgrade "numpy>=2.0,<3" "Pillow>=11,<13"
+
+      - name: Verify Episode 006 source assets
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("episodes/episode-006")
+          timing = json.loads((root / "timing/voice_timing.json").read_text(encoding="utf-8"))
+          assert timing.get("episode") == "006", "Wrong episode timing manifest"
+          assert float(timing.get("target_duration_seconds", 0)) == 50.0, "Expected the locked 50-second cut"
+          for name in ["scene-01", "scene-02", "scene-03", "scene-04", "scene-05A", "scene-05B", "scene-06"]:
+              p = root / "source-scenes" / f"{name}.mp4"
+              if not p.is_file(): raise SystemExit(f"Missing visual: {p}")
+          for name in ["scene-01", "scene-02", "scene-03", "scene-04", "scene-05", "scene-06"]:
+              p = root / "voice-assets" / f"{name}.mp3"
+              if not p.is_file(): raise SystemExit(f"Missing approved ElevenLabs track: {p}")
+          print("Verified: seven Flow clips, six approved voice tracks and the timestamp manifest.")
+          PY
+          fc-match "Noto Naskh Arabic"
+
+      - name: Render final Episode 006
+        run: python scripts/render_episode_006_final.py
+
+      - name: Upload final MP4 and production files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noorani-Class-Episode-006-Final-53s
+          path: output/episode-006/final/
+          if-no-files-found: error
+          retention-days: 14
