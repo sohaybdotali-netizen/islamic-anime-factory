@@ -329,37 +329,117 @@ def main() -> int:
     end_hold = float(story["timing_settings"]["end_card_hold_seconds"])
     target = float(story["target_duration_seconds"])
     max_clip = float(story["timing_settings"]["max_flow_clip_seconds"])
+    scene_specs = {scene["id"]: scene for scene in story["scenes"]}
     cursor = 0.0
 
     for index, scene_result in enumerate(results):
+        scene_id = scene_result["scene_id"]
+        scene_spec = scene_specs[scene_id]
         scene_result["scene_lead_in_seconds"] = lead
         scene_result["scene_tail_seconds"] = tail
-        extra_end_hold = end_hold if index == len(results) - 1 else 0.0
-        clip_duration = lead + scene_result["audio_duration_seconds"] + tail + extra_end_hold
+        is_last_scene = index == len(results) - 1
+        required_end_card_hold = end_hold if is_last_scene else 0.0
+        minimum_duration = (
+            lead + scene_result["audio_duration_seconds"] + tail + required_end_card_hold
+        )
+        clip_duration = float(scene_spec.get("planned_duration_seconds", 0.0))
+        if clip_duration <= 0:
+            raise RuntimeError(f"Missing approved planned duration for {scene_id}.")
+        if clip_duration + 1e-6 < minimum_duration:
+            raise RuntimeError(
+                f"Approved scene {scene_id} is {clip_duration:.2f}s, but measured audio "
+                f"plus required lead/tail/end-card hold needs {minimum_duration:.2f}s. "
+                "Do not cut or speed up speech; revise the locked scene allocation."
+            )
+
         scene_result["scene_duration_seconds"] = round(clip_duration, 4)
+        scene_result["planned_scene_duration_seconds"] = round(clip_duration, 4)
+        scene_result["required_end_card_hold_seconds"] = round(required_end_card_hold, 4)
+        scene_result["additional_silent_hold_seconds"] = round(
+            clip_duration - minimum_duration, 4
+        )
         scene_result["episode_start_seconds"] = round(cursor, 4)
+
         for recording in scene_result["recordings"]:
-            recording["scene_video_start_seconds"] = round(lead + recording["segment_start_seconds"], 4)
-            recording["scene_video_end_seconds"] = round(lead + recording["segment_end_seconds"], 4)
-            recording["episode_start_seconds"] = round(cursor + recording["scene_video_start_seconds"], 4)
-            recording["episode_end_seconds"] = round(cursor + recording["scene_video_end_seconds"], 4)
+            recording["scene_video_start_seconds"] = round(
+                lead + recording["segment_start_seconds"], 4
+            )
+            recording["scene_video_end_seconds"] = round(
+                lead + recording["segment_end_seconds"], 4
+            )
+            recording["episode_start_seconds"] = round(
+                cursor + recording["scene_video_start_seconds"], 4
+            )
+            recording["episode_end_seconds"] = round(
+                cursor + recording["scene_video_end_seconds"], 4
+            )
             for phrase in recording["phrases"]:
-                phrase["scene_video_start_seconds"] = round(lead + phrase["start_seconds"], 4)
-                phrase["scene_video_end_seconds"] = round(lead + phrase["end_seconds"], 4)
-                phrase["episode_start_seconds"] = round(cursor + phrase["scene_video_start_seconds"], 4)
-                phrase["episode_end_seconds"] = round(cursor + phrase["scene_video_end_seconds"], 4)
+                phrase["scene_video_start_seconds"] = round(
+                    lead + phrase["start_seconds"], 4
+                )
+                phrase["scene_video_end_seconds"] = round(
+                    lead + phrase["end_seconds"], 4
+                )
+                phrase["episode_start_seconds"] = round(
+                    cursor + phrase["scene_video_start_seconds"], 4
+                )
+                phrase["episode_end_seconds"] = round(
+                    cursor + phrase["scene_video_end_seconds"], 4
+                )
+
         scene_result["flow_clip_limit_seconds"] = max_clip
         scene_result["requires_clip_split"] = clip_duration > max_clip
+
+        # The 12-second song must become two Flow clips. Place the cut in the
+        # measured pause between S02 and S03 so no sung word is cut in half.
+        if scene_id == "scene-05" and scene_result["requires_clip_split"]:
+            song = next(
+                (r for r in scene_result["recordings"] if r["recording_id"] == "SONG-01"),
+                None,
+            )
+            if song is None:
+                raise RuntimeError("SONG-01 timing is missing; cannot create safe Flow split.")
+            phrases = {p["id"]: p for p in song["phrases"]}
+            if "S02" not in phrases or "S03" not in phrases:
+                raise RuntimeError("Song phrase S02/S03 timestamps are missing.")
+            cut = lead + (
+                float(phrases["S02"]["end_seconds"])
+                + float(phrases["S03"]["start_seconds"])
+            ) / 2.0
+            first_duration = cut
+            second_duration = clip_duration - cut
+            if not (0 < first_duration <= max_clip and 0 < second_duration <= max_clip):
+                raise RuntimeError(
+                    f"Measured song pause at {cut:.3f}s does not split the song into "
+                    f"Flow clips no longer than {max_clip:.1f}s."
+                )
+            scene_result["flow_clip_segments"] = [
+                {
+                    "clip_id": "scene-05A",
+                    "start_seconds": 0.0,
+                    "end_seconds": round(cut, 4),
+                    "duration_seconds": round(first_duration, 4),
+                    "phrase_ids": ["S01", "S02"],
+                    "split_note": "Ends in the measured pause after S02, before S03 begins.",
+                },
+                {
+                    "clip_id": "scene-05B",
+                    "start_seconds": round(cut, 4),
+                    "end_seconds": round(clip_duration, 4),
+                    "duration_seconds": round(second_duration, 4),
+                    "phrase_ids": ["S03", "S04"],
+                    "split_note": "Begins in the measured pause before S03; continue Mohammad Ali singing.",
+                },
+            ]
+
         cursor += clip_duration + (gap if index < len(results) - 1 else 0.0)
 
-    extra_hold = max(0.0, target - cursor)
-    if extra_hold:
-        results[-1]["additional_end_card_hold_to_target_seconds"] = round(extra_hold, 4)
-        results[-1]["scene_duration_seconds"] = round(results[-1]["scene_duration_seconds"] + extra_hold, 4)
-        results[-1]["requires_clip_split"] = results[-1]["scene_duration_seconds"] > max_clip
-        cursor = target
-    else:
-        results[-1]["additional_end_card_hold_to_target_seconds"] = 0.0
+    if abs(cursor - target) > 0.05:
+        raise RuntimeError(
+            f"Approved scene durations plus inter-scene gaps total {cursor:.2f}s, "
+            f"not the {target:.2f}s target. No end-hug extension or filler is allowed."
+        )
+    results[-1]["additional_end_card_hold_to_target_seconds"] = 0.0
 
     timing = {
         "episode": "006", "title": story["title"],
@@ -394,8 +474,17 @@ def main() -> int:
             for phrase in recording["phrases"]:
                 guide.append(f"- {phrase['id']} ({phrase['scene_video_start_seconds']:.3f}–{phrase['scene_video_end_seconds']:.3f}s): {phrase['text']} [{phrase['alignment_status']}]")
             guide.append("")
-        if scene_result["requires_clip_split"]:
-            guide.extend([f"> This scene exceeds the {max_clip:.1f}s Flow clip target. Split at a true speaker/phrase boundary after reviewing the timing; never cut speech.", ""])
+        if scene_result.get("flow_clip_segments"):
+            guide.append("**Measured Flow clip split plan:**")
+            for clip in scene_result["flow_clip_segments"]:
+                guide.append(
+                    f"- {clip['clip_id']}: {clip['start_seconds']:.3f}–"
+                    f"{clip['end_seconds']:.3f}s ({clip['duration_seconds']:.3f}s); "
+                    f"phrases {', '.join(clip['phrase_ids'])}. {clip['split_note']}"
+                )
+            guide.append("")
+        elif scene_result["requires_clip_split"]:
+            guide.extend([f"> This scene exceeds the {max_clip:.1f}s Flow clip target. Split only at a measured phrase boundary; never cut speech.", ""])
     guide.extend([
         "## Lip-sync rules", "- Start mouth movement at the measured phrase start and stop at its measured end.",
         "- Close the speaking character's mouth after the line ends.",

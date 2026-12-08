@@ -18,26 +18,94 @@
     "output_format": "mp3_44100_128"
   },
   "characters": {
-    "ammi": {"character_name": "Ammi", "voice_profile": "Reva - Warm Urdu Narration", "voice_id": "qdco8xGXiMJZ4OMhnmh8"},
-    "abu": {"character_name": "Abu", "voice_profile": "Naqi", "voice_id": "L1f58R08RFtEqY28c3BT"},
-    "ustad": {"character_name": "Ustad", "voice_profile": "Naqi", "voice_id": "L1f58R08RFtEqY28c3BT"},
-    "mohammad_ali": {"character_name": "Mohammad Ali", "voice_profile": "Ahmed - Student voice", "voice_id": "3T5Zbv3ekfwIvj6wyRNC"}
+    "ammi": {
+      "character_name": "Ammi",
+      "voice_profile": "Reva - Warm Urdu Narration",
+      "voice_id": "qdco8xGXiMJZ4OMhnmh8"
+    },
+    "abu": {
+      "character_name": "Abu",
+      "voice_profile": "Naqi",
+      "voice_id": "L1f58R08RFtEqY28c3BT"
+    },
+    "ustad": {
+      "character_name": "Ustad",
+      "voice_profile": "Naqi",
+      "voice_id": "L1f58R08RFtEqY28c3BT"
+    },
+    "mohammad_ali": {
+      "character_name": "Mohammad Ali",
+      "voice_profile": "Ahmed - Student voice",
+      "voice_id": "3T5Zbv3ekfwIvj6wyRNC"
+    }
   },
   "scenes": [
-    {"id": "scene-01", "title": "کھیل میں مصروف محمد علی", "visual_brief": "Warm family living room. Mohammad Ali plays with toys on a rug. Ammi stands near the dining table and gently asks him for help. During Ammi's line only Ammi speaks; Mohammad Ali listens with his mouth closed. During Mohammad Ali's reply he looks toward Ammi and speaks; Ammi listens silently.", "recording_ids": ["V01", "V02"]},
-    {"id": "scene-02", "title": "امی ابو کی مصروفیت", "visual_brief": "Abu enters, notices Ammi preparing the dining table and offers to help. Abu is the only speaking character; Ammi listens and reacts silently.", "recording_ids": ["V03"]},
-    {"id": "scene-03", "title": "محمد علی کو احساس ہوتا ہے", "visual_brief": "Mohammad Ali looks from his toys to his busy parents, pauses thoughtfully, and realizes he should help. Mohammad Ali speaks; both parents remain silent listeners.", "recording_ids": ["V04"]},
-    {"id": "scene-04", "title": "مدد اور خوشی", "visual_brief": "Mohammad Ali puts away toys, helps set the table and hands Abu his book. Mohammad Ali speaks first; Ammi replies proudly. During each line, the other characters keep their mouths closed and react silently.", "recording_ids": ["V05", "V06"]},
-    {"id": "scene-05", "title": "پیارا سا گیت", "visual_brief": "The family shares a happy moment. Mohammad Ali performs the approved four-line refrain himself. Both parents listen warmly. Mohammad Ali is the only singer; no parent lip-sync and no narrator.", "recording_ids": ["SONG-01"]},
-    {"id": "scene-06", "title": "سبق اور اختتام", "visual_brief": "Mohammad Ali lovingly hugs both parents and says his final promise. After the line finishes, all three hold the embrace silently. Add the end card later in editing, not inside Flow footage.", "recording_ids": ["V07"], "end_card_text": "نورانی کلاس — اچھی باتیں، پیاری باتیں"}
+    {
+      "id": "scene-01",
+      "title": "کھیل میں مصروف محمد علی",
+      "visual_brief": "Warm family living room. Mohammad Ali plays with toys on a rug. Ammi stands near the dining table and gently asks him for help. During Ammi's line only Ammi speaks; Mohammad Ali listens with his mouth closed. During Mohammad Ali's reply he looks toward Ammi and speaks; Ammi listens silently.",
+      "recording_ids": [
+        "V01",
+        "V02"
+      ],
+      "planned_duration_seconds": 8.0
+    },
+    {
+      "id": "scene-02",
+      "title": "امی ابو کی مصروفیت",
+      "visual_brief": "Abu enters, notices Ammi preparing the dining table and offers to help. Abu is the only speaking character; Ammi listens and reacts silently.",
+      "recording_ids": [
+        "V03"
+      ],
+      "planned_duration_seconds": 7.0
+    },
+    {
+      "id": "scene-03",
+      "title": "محمد علی کو احساس ہوتا ہے",
+      "visual_brief": "Mohammad Ali looks from his toys to his busy parents, pauses thoughtfully, and realizes he should help. Mohammad Ali speaks; both parents remain silent listeners.",
+      "recording_ids": [
+        "V04"
+      ],
+      "planned_duration_seconds": 8.0
+    },
+    {
+      "id": "scene-04",
+      "title": "مدد اور خوشی",
+      "visual_brief": "Mohammad Ali puts away toys, helps set the table and hands Abu his book. Mohammad Ali speaks first; Ammi replies proudly. During each line, the other characters keep their mouths closed and react silently.",
+      "recording_ids": [
+        "V05",
+        "V06"
+      ],
+      "planned_duration_seconds": 8.0
+    },
+    {
+      "id": "scene-05",
+      "title": "پیارا سا گیت",
+      "visual_brief": "The family shares a happy moment. Mohammad Ali performs the approved four-line refrain himself. Both parents listen warmly. Mohammad Ali is the only singer; no parent lip-sync and no narrator.",
+      "recording_ids": [
+        "SONG-01"
+      ],
+      "planned_duration_seconds": 12.0
+    },
+    {
+      "id": "scene-06",
+      "title": "سبق اور اختتام",
+      "visual_brief": "Mohammad Ali lovingly hugs both parents and says his final promise. After the line finishes, all three hold the embrace silently. Add the end card later in editing, not inside Flow footage.",
+      "recording_ids": [
+        "V07"
+      ],
+      "end_card_text": "نورانی کلاس — اچھی باتیں، پیاری باتیں",
+      "planned_duration_seconds": 7.0
+    }
   ],
   "timing_settings": {
     "scene_lead_in_seconds": 0.35,
     "scene_tail_seconds": 0.45,
-    "inter_scene_gap_seconds": 0.15,
+    "inter_scene_gap_seconds": 0.0,
     "end_card_hold_seconds": 1.8,
     "max_flow_clip_seconds": 8.0,
-    "policy": "These are visual padding values only. Spoken phrase windows are taken exclusively from actual ElevenLabs timestamps."
+    "policy": "These are visual padding values only. Spoken phrase windows are taken exclusively from actual ElevenLabs timestamps.",
+    "duration_note": "Locked scene allocation: 8, 7, 8, 8, 12 and 7 seconds. These six durations total exactly 50 seconds. Do not extend the final hug, add an extra episode-end hold, or alter audio timestamps to fill time."
   },
   "religious_reference": {
     "source": "Qur'an 17:23",
