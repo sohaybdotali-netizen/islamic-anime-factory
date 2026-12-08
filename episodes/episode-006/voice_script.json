@@ -1,0 +1,25 @@
+{
+  "episode": "006",
+  "title": "والدین سے اچھا سلوک کیسے کریں؟",
+  "language_code": "ur",
+  "model_id": "eleven_v4",
+  "note": "Exact approved spoken wording. Phrase subdivisions are for timestamp mapping only; do not alter or add dialogue. The song uses Eleven v4's experimental singing tag and must be auditioned before animation.",
+  "recordings": [
+    {"id": "V01", "scene_id": "scene-01", "character": "ammi", "voice_id": "qdco8xGXiMJZ4OMhnmh8", "text": "محمد علی بیٹا، ذرا میری مدد کرو گے؟", "tts_text": "محمد علی بیٹا، ذرا میری مدد کرو گے؟", "phrases": [{"id": "V01-P1", "text": "محمد علی بیٹا،"}, {"id": "V01-P2", "text": "ذرا میری مدد کرو گے؟"}], "voice_direction": "Warm, gentle and caring mother; natural request, not theatrical."},
+    {"id": "V02", "scene_id": "scene-01", "character": "mohammad_ali", "voice_id": "3T5Zbv3ekfwIvj6wyRNC", "text": "امی، ابھی نہیں! میں کھیل رہا ہوں۔", "tts_text": "امی، ابھی نہیں! میں کھیل رہا ہوں۔", "phrases": [{"id": "V02-P1", "text": "امی، ابھی نہیں!"}, {"id": "V02-P2", "text": "میں کھیل رہا ہوں۔"}], "voice_direction": "Distracted, playful child; slightly dismissive, not rude or angry."},
+    {"id": "V03", "scene_id": "scene-02", "character": "abu", "voice_id": "L1f58R08RFtEqY28c3BT", "text": "آج تو امی بہت کام کر رہی ہیں، میں بھی مدد کرتا ہوں۔", "tts_text": "آج تو امی بہت کام کر رہی ہیں، میں بھی مدد کرتا ہوں۔", "phrases": [{"id": "V03-P1", "text": "آج تو امی بہت کام کر رہی ہیں،"}, {"id": "V03-P2", "text": "میں بھی مدد کرتا ہوں۔"}], "voice_direction": "Kind and practical father; warm, supportive conversational delivery."},
+    {"id": "V04", "scene_id": "scene-03", "character": "mohammad_ali", "voice_id": "3T5Zbv3ekfwIvj6wyRNC", "text": "امی ابو دونوں کام کر رہے ہیں۔ مجھے بھی ان کی مدد کرنی چاہیے!", "tts_text": "امی ابو دونوں کام کر رہے ہیں۔ مجھے بھی ان کی مدد کرنی چاہیے!", "phrases": [{"id": "V04-P1", "text": "امی ابو دونوں کام کر رہے ہیں۔"}, {"id": "V04-P2", "text": "مجھے بھی ان کی مدد کرنی چاہیے!"}], "voice_direction": "Thoughtful realization followed by a sincere, brighter decision."},
+    {"id": "V05", "scene_id": "scene-04", "character": "mohammad_ali", "voice_id": "3T5Zbv3ekfwIvj6wyRNC", "text": "امی، یہ لیجیے! ابو، میں آپ کی بھی مدد کرتا ہوں۔", "tts_text": "امی، یہ لیجیے! ابو، میں آپ کی بھی مدد کرتا ہوں۔", "phrases": [{"id": "V05-P1", "text": "امی، یہ لیجیے!"}, {"id": "V05-P2", "text": "ابو، میں آپ کی بھی مدد کرتا ہوں۔"}], "voice_direction": "Cheerful, helpful and sincere; clear childlike energy."},
+    {"id": "V06", "scene_id": "scene-04", "character": "ammi", "voice_id": "qdco8xGXiMJZ4OMhnmh8", "text": "شاباش بیٹا!", "tts_text": "شاباش بیٹا!", "phrases": [{"id": "V06-P1", "text": "شاباش بیٹا!"}], "voice_direction": "Proud, loving and encouraging mother."},
+    {"id": "SONG-01", "scene_id": "scene-05", "character": "mohammad_ali", "voice_id": "3T5Zbv3ekfwIvj6wyRNC", "text": "امی ابو کا رکھوں خیال،\nان کی خدمت، نیک عمل۔\nنرم زباں اور پیاری بات،\nخوشیوں سے بھر جائے ہر دن رات!", "tts_text": "[singing] امی ابو کا رکھوں خیال،\nان کی خدمت، نیک عمل۔\nنرم زباں اور پیاری بات،\nخوشیوں سے بھر جائے ہر دن رات!", "phrases": [{"id": "S01", "text": "امی ابو کا رکھوں خیال،"}, {"id": "S02", "text": "ان کی خدمت، نیک عمل۔"}, {"id": "S03", "text": "نرم زباں اور پیاری بات،"}, {"id": "S04", "text": "خوشیوں سے بھر جائے ہر دن رات!"}], "voice_direction": "Mohammad Ali sings the four approved Urdu lines himself in a simple, sweet, childlike melody. Singing tag is experimental and must be auditioned before animation."},
+    {"id": "V07", "scene_id": "scene-06", "character": "mohammad_ali", "voice_id": "3T5Zbv3ekfwIvj6wyRNC", "text": "میں ہمیشہ آپ کی عزت کروں گا!", "tts_text": "میں ہمیشہ آپ کی عزت کروں گا!", "phrases": [{"id": "V07-P1", "text": "میں ہمیشہ"}, {"id": "V07-P2", "text": "آپ کی عزت کروں گا!"}], "voice_direction": "Sincere, loving promise; soft confidence while hugging both parents."}
+  ],
+  "scenes": [
+    {"id": "scene-01", "recording_ids": ["V01", "V02"]},
+    {"id": "scene-02", "recording_ids": ["V03"]},
+    {"id": "scene-03", "recording_ids": ["V04"]},
+    {"id": "scene-04", "recording_ids": ["V05", "V06"]},
+    {"id": "scene-05", "recording_ids": ["SONG-01"]},
+    {"id": "scene-06", "recording_ids": ["V07"]}
+  ]
+}

@@ -1,0 +1,78 @@
+name: Prepare Noorani Class Episode 006 — Voice First
+
+on:
+  workflow_dispatch:
+    inputs:
+      force_regenerate:
+        description: "Regenerate all voice audio instead of reusing cached audio"
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches:
+      - main
+    paths:
+      - "episodes/episode-006/**"
+      - "scripts/prepare_episode_006_voices.py"
+      - ".github/workflows/prepare-episode-006-voices.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg for audio duration measurement
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Validate approved Episode 006 story and voice assignments
+        run: |
+          python scripts/prepare_episode_006_voices.py --validate-only
+      - name: Restore cached Episode 006 voice audio
+        uses: actions/cache/restore@v4
+        with:
+          path: output/episode-006/voice-assets
+          key: noorani-episode-006-voices-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            noorani-episode-006-voices-${{ runner.os }}-
+      - name: Generate scene dialogue through ElevenLabs timestamped API
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FORCE_REGENERATE: ${{ github.event.inputs.force_regenerate || 'false' }}
+        run: |
+          ARGS=()
+          if [ "$FORCE_REGENERATE" = "true" ]; then
+            ARGS+=(--force)
+          fi
+          python scripts/prepare_episode_006_voices.py \
+            --story episodes/episode-006/story.json \
+            --voice-script episodes/episode-006/voice_script.json \
+            --output-dir output/episode-006 \
+            "${ARGS[@]}"
+      - name: Save voice cache even if a later step fails
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: output/episode-006/voice-assets
+          key: noorani-episode-006-voices-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Upload Episode 006 voice assets and timestamp guide
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noorani-Class-Episode-006-Voice-First
+          path: |
+            output/episode-006/voice-assets/raw-scenes/*.mp3
+            output/episode-006/voice-assets/timing/*.timing.json
+            output/episode-006/voice_timing.json
+            output/episode-006/voice_script_manifest.json
+            output/episode-006/voice_scene_guide.md
+          if-no-files-found: error
+          retention-days: 14
